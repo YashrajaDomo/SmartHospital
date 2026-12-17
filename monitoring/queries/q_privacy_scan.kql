@@ -1,0 +1,4 @@
+// T9 - telemetry privacy: search for synthetic names / phone / email patterns in all telemetry
+union AppTraces, AppRequests, AppDependencies, AppExceptions
+| where * has "Synthetic Lane" or * has "@example.test" or * has "+91-9000" or * has "Walkin"
+| summarize hits = count() by $table = Type

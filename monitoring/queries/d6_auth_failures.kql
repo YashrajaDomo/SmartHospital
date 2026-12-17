@@ -1,0 +1,5 @@
+// Dashboard 6 - failed logins and token errors
+AppMetrics
+| where Name == "sh.auth.failures"
+| summarize failures = sum(Sum) by bin(TimeGenerated, 15m), reason = tostring(Properties.reason), service = tostring(Properties.service)
+| order by TimeGenerated asc

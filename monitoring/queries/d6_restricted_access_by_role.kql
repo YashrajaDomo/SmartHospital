@@ -1,0 +1,4 @@
+AppTraces
+| where Message == "audit.record_access"
+| summarize accesses = count() by role = tostring(Properties.user_role), resource = tostring(Properties.resource), action = tostring(Properties.action)
+| order by accesses desc

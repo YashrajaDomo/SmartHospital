@@ -1,0 +1,5 @@
+// Dashboard 1 - request rate and failure rate per service
+AppRequests
+| summarize requests = count(), failures = countif(Success == false) by bin(TimeGenerated, 15m), AppRoleName
+| extend failure_rate = round(todouble(failures) / requests, 4)
+| order by TimeGenerated asc

@@ -1,0 +1,3 @@
+AppMetrics
+| where Name == "sh.opd.wait_ms"
+| summarize avg_wait_min = round(sum(Sum) / sum(ItemCount) / 60000, 1), visits = sum(ItemCount) by department = tostring(Properties.department)

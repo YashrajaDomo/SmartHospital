@@ -1,0 +1,16 @@
+[D2 poison event -> dead letter] inject: published malformed EncounterClosed 88e56f64278941a68761be4f5882ade4 (missing patient_id) -> HTTP 200
+[D4 critical lab value not acknowledged] inject: critical potassium 7.1 on LO-2C236D; doctor does not acknowledge
+[D2 poison event -> dead letter] detected: alert Smart Hospital - events-dead-lettered (consumers retried with backoff, then dead-lettered to blob)
+[D2 poison event -> dead letter] mitigated: event inspected in dead-letter container; not redriven (invalid data) - documented in post-incident review
+[D4 critical lab value not acknowledged] detected: alert Smart Hospital - critical-lab-ack-late (5-min acknowledgement SLO breached)
+[D4 critical lab value not acknowledged] mitigated: on-call phoned doctor; alert acknowledged
+{
+ "D2 poison event -> dead letter": {
+  "passed": true,
+  "ttd_min": 3.3
+ },
+ "D4 critical lab value not acknowledged": {
+  "passed": true,
+  "ttd_min": 10.7
+ }
+}

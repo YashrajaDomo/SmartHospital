@@ -1,0 +1,108 @@
+{
+ "version": "Notebook/1.0",
+ "fallbackResourceIds": [],
+ "items": [
+  {
+   "type": 1,
+   "name": "title",
+   "content": {
+    "json": "# CityCare Smart Hospital - 2 - API performance\nSynthetic data. Aggregates only; no patient content."
+   }
+  },
+  {
+   "type": 9,
+   "name": "params",
+   "content": {
+    "version": "KqlParameterItem/1.0",
+    "parameters": [
+     {
+      "id": "tr",
+      "version": "KqlParameterItem/1.0",
+      "name": "TimeRange",
+      "type": 4,
+      "isRequired": true,
+      "value": {
+       "durationMs": 86400000
+      },
+      "typeSettings": {
+       "selectableValues": [
+        {
+         "durationMs": 3600000
+        },
+        {
+         "durationMs": 21600000
+        },
+        {
+         "durationMs": 86400000
+        },
+        {
+         "durationMs": 604800000
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": 3,
+   "name": "d2_slow_operations",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Dashboard 2 - top slow operations\nAppRequests\n| summarize p95_ms = percentile(DurationMs, 95), calls = count() by AppRoleName, Name\n| top 15 by p95_ms desc\n",
+    "size": 0,
+    "title": "d2 slow operations",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d2_errors_by_code",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppTraces\n| where isnotempty(Properties.error_code)\n| summarize errors = count() by error_code = tostring(Properties.error_code), AppRoleName\n| order by errors desc\n",
+    "size": 0,
+    "title": "d2 errors by code",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d2_dependency_failures",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppDependencies\n| summarize calls = count(), failed = countif(Success == false), p95_ms = percentile(DurationMs, 95) by AppRoleName, Type, Target\n| order by failed desc, p95_ms desc\n| take 25\n",
+    "size": 0,
+    "title": "d2 dependency failures",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d2_db_duration",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Database query duration (SQLAlchemy spans; statement values are never recorded)\nAppDependencies\n| where DependencyType in (\"postgresql\", \"SQL\") or Name startswith \"SELECT\" or Name startswith \"INSERT\" or Name startswith \"UPDATE\" or Name has \"connect\"\n| summarize p95_ms = percentile(DurationMs, 95), query_count = count() by AppRoleName\n| order by p95_ms desc\n",
+    "size": 0,
+    "title": "d2 db duration",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  }
+ ]
+}

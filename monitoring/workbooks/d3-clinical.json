@@ -1,0 +1,138 @@
+{
+ "version": "Notebook/1.0",
+ "fallbackResourceIds": [],
+ "items": [
+  {
+   "type": 1,
+   "name": "title",
+   "content": {
+    "json": "# CityCare Smart Hospital - 3 - Clinical workflow\nSynthetic data. Aggregates only; no patient content."
+   }
+  },
+  {
+   "type": 9,
+   "name": "params",
+   "content": {
+    "version": "KqlParameterItem/1.0",
+    "parameters": [
+     {
+      "id": "tr",
+      "version": "KqlParameterItem/1.0",
+      "name": "TimeRange",
+      "type": 4,
+      "isRequired": true,
+      "value": {
+       "durationMs": 86400000
+      },
+      "typeSettings": {
+       "selectableValues": [
+        {
+         "durationMs": 3600000
+        },
+        {
+         "durationMs": 21600000
+        },
+        {
+         "durationMs": 86400000
+        },
+        {
+         "durationMs": 604800000
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": 3,
+   "name": "d3_bookings_by_channel",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Dashboard 3 - appointments booked by channel and department\nAppMetrics\n| where Name == \"sh.appointments.booked\"\n| summarize booked = sum(Sum) by channel = tostring(Properties.channel), department = tostring(Properties.department)\n",
+    "size": 0,
+    "title": "d3 bookings by channel",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d3_opd_wait",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name == \"sh.opd.wait_ms\"\n| summarize avg_wait_min = round(sum(Sum) / sum(ItemCount) / 60000, 1), visits = sum(ItemCount) by department = tostring(Properties.department)\n",
+    "size": 0,
+    "title": "d3 opd wait",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d3_lab_turnaround",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name == \"sh.lab.turnaround_ms\"\n| summarize avg_turnaround_min = round(sum(Sum) / sum(ItemCount) / 60000, 2), results = sum(ItemCount) by test_group = tostring(Properties.test_group)\n",
+    "size": 0,
+    "title": "d3 lab turnaround",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d3_critical_alerts",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name in (\"sh.lab.critical_alerts\", \"sh.lab.critical_ack_ms\", \"sh.lab.critical_delivery_ms\")\n| summarize total = sum(Sum), count_ = sum(ItemCount) by Name, status = tostring(Properties.status)\n| extend avg_ms = iif(Name endswith \"_ms\", round(total / count_, 0), real(null))\n",
+    "size": 0,
+    "title": "d3 critical alerts",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d3_bed_occupancy",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name == \"sh.beds.occupancy_ratio\"\n| summarize occupancy = round(avg(Sum / iif(ItemCount == 0, 1, ItemCount)), 3) by bin(TimeGenerated, 15m), ward = tostring(Properties.ward)\n| order by TimeGenerated asc\n",
+    "size": 0,
+    "title": "d3 bed occupancy",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "timechart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d3_stock_alerts",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name in (\"sh.pharmacy.stock_low\", \"sh.prescriptions.issued\", \"sh.pharmacy.dispensed\", \"sh.invoices.generated\", \"sh.appointments.noshow\")\n| summarize value = sum(Sum) by Name\n",
+    "size": 0,
+    "title": "d3 stock alerts",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  }
+ ]
+}

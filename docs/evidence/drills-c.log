@@ -1,0 +1,17 @@
+[D1 pharmacy service outage] inject: deactivate revision sh-pharmacy--0000002 of sh-pharmacy
+[D1 pharmacy service outage] impact: /stock -> {503: 40}; unrelated /appointments -> {200: 10} (blast radius contained)
+[D5 notification provider failure] inject: SMS/email provider failing 100% (MOCK_FAILURE_RATE=1.0); faulty revision serving
+[D1 pharmacy service outage] detected: alert Smart Hospital - api-availability-slo
+[D1 pharmacy service outage] recovered: activate revision; /stock -> {200: 5}
+[D5 notification provider failure] detected: alert None (5 attempts with exponential backoff exhausted)
+[D5 notification provider failure] recovered: provider restored; 0 failed notification(s) redriven; drill message status=None
+{
+ "D1 pharmacy service outage": {
+  "passed": true,
+  "ttd_min": 4.2
+ },
+ "D5 notification provider failure": {
+  "passed": false,
+  "ttd_min": null
+ }
+}

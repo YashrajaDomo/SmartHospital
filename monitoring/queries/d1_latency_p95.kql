@@ -1,0 +1,3 @@
+AppRequests
+| summarize p50_ms = percentile(DurationMs, 50), p95_ms = percentile(DurationMs, 95), calls = count() by AppRoleName
+| order by p95_ms desc

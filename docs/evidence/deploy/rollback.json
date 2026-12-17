@@ -1,0 +1,1 @@
+{"app":"sh-appointment","drill":"rollback v4 -> v2 then roll forward","steps":[{"to":"v2","image":"acrsmarthospeurwmj.azurecr.io/appointment:v2","seconds":86,"api_status":200,"at":"2026-12-17T12:12:57Z"},{"to":"v4","image":"acrsmarthospeurwmj.azurecr.io/appointment:v4","seconds":75,"api_status":200,"at":"2026-12-17T12:14:12Z"}]}

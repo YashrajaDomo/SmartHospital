@@ -1,0 +1,6 @@
+// Access to restricted records outside 08:00-20:00 IST
+AppTraces
+| where Message == "audit.record_access"
+| extend ist_hour = datetime_part("hour", TimeGenerated + 5h + 30m)
+| where ist_hour < 8 or ist_hour >= 20
+| summarize after_hours = count() by role = tostring(Properties.user_role), resource = tostring(Properties.resource)

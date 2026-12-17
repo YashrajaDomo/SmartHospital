@@ -1,0 +1,163 @@
+# Local development stack: all business services, gateway (serves the UI), agents,
+# PostgreSQL (one database per service + a local "bus" database) and an OpenTelemetry collector.
+# Secrets come from .env (generate it with ./scripts/local-env.sh; it is git-ignored).
+x-urls: &urls
+  IDENTITY_URL: http://identity:8000
+  PATIENT_URL: http://patient:8000
+  DOCTOR_STAFF_URL: http://doctor-staff:8000
+  APPOINTMENT_URL: http://appointment:8000
+  EMR_URL: http://emr:8000
+  LAB_URL: http://lab:8000
+  PHARMACY_URL: http://pharmacy:8000
+  BILLING_URL: http://billing:8000
+  BED_WARD_URL: http://bed-ward:8000
+  NOTIFICATION_URL: http://notification:8000
+  ORCHESTRATOR_URL: http://orchestrator:8000
+  OPERATIONS_URL: http://operations:8000
+  CONCIERGE_URL: http://concierge:8000
+  TRIAGE_URL: http://triage:8000
+  CLINICAL_DOCS_URL: http://clinical-docs:8000
+  LAB_RESULTS_URL: http://lab-results:8000
+  PHARMACY_SAFETY_URL: http://pharmacy-safety:8000
+  BILLING_INSURANCE_URL: http://billing-insurance:8000
+
+x-svc: &svc
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+  environment: &env
+    <<: *urls
+    ENVIRONMENT: local
+    BUS_BACKEND: pgbus
+    BUS_DATABASE_URL: postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/bus
+    JWT_PUBLIC_KEY_URL: http://identity:8000/.well-known/jwks.json
+    PATIENT_REF_HMAC_KEY: ${PATIENT_REF_HMAC_KEY}
+    SERVICE_ACCOUNT_PASSWORD: ${SERVICE_ACCOUNT_PASSWORD}
+    APPLICATIONINSIGHTS_CONNECTION_STRING: ${APPLICATIONINSIGHTS_CONNECTION_STRING:-}
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+
+x-agent: &agent
+  <<: *svc
+  build: { context: ., dockerfile: agents/Dockerfile }
+  image: smarthospital-agents:local
+
+x-agent-env: &agent_env
+  <<: *env
+  AOAI_ENDPOINT: ${AOAI_ENDPOINT:-}
+  LLM_PROVIDERS: ${LLM_PROVIDERS:-azure,openai}
+  LLM_PROVIDER_COOLDOWN: ${LLM_PROVIDER_COOLDOWN:-60}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  CHAT_DEPLOYMENT: ${CHAT_DEPLOYMENT:-chat}
+  EMBED_DEPLOYMENT: ${EMBED_DEPLOYMENT:-}
+  SEARCH_ENDPOINT: ${SEARCH_ENDPOINT:-}
+  SEARCH_INDEX: ${SEARCH_INDEX:-kb}
+  LOCAL_AOAI_TOKEN: ${LOCAL_AOAI_TOKEN:-}
+  SEARCH_AD_TOKEN: ${SEARCH_AD_TOKEN:-}
+  MAX_TOKENS_PER_REQUEST: ${MAX_TOKENS_PER_REQUEST:-1500}
+  DAILY_TOKEN_BUDGET: ${DAILY_TOKEN_BUDGET:-400000}
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    volumes:
+      - ./infra/local/init-dbs.sql:/docker-entrypoint-initdb.d/init-dbs.sql:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agents"]
+      interval: 3s
+      retries: 30
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otel.yaml"]
+    volumes: ["./infra/local/otel-collector.yaml:/etc/otel.yaml:ro"]
+
+  identity:
+    <<: *svc
+    build: { context: ., dockerfile: services/identity/Dockerfile }
+    environment:
+      <<: *env
+      SERVICE_NAME: identity-service
+      DATABASE_URL: postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/identity
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD}
+
+  patient:
+    <<: *svc
+    build: { context: ., dockerfile: services/patient/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: patient-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/patient" }
+
+  doctor-staff:
+    <<: *svc
+    build: { context: ., dockerfile: services/doctor_staff/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: doctor-staff-service, SUBSCRIPTION_NAME: doctor-staff, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/doctor_staff" }
+
+  appointment:
+    <<: *svc
+    build: { context: ., dockerfile: services/appointment/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: appointment-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/appointment" }
+
+  emr:
+    <<: *svc
+    build: { context: ., dockerfile: services/emr/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: emr-service, SUBSCRIPTION_NAME: emr, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/emr" }
+
+  lab:
+    <<: *svc
+    build: { context: ., dockerfile: services/lab/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: lab-service, SUBSCRIPTION_NAME: lab, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/lab" }
+
+  pharmacy:
+    <<: *svc
+    build: { context: ., dockerfile: services/pharmacy/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: pharmacy-service, SUBSCRIPTION_NAME: pharmacy, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/pharmacy" }
+
+  billing:
+    <<: *svc
+    build: { context: ., dockerfile: services/billing/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: billing-service, SUBSCRIPTION_NAME: billing, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/billing" }
+
+  bed-ward:
+    <<: *svc
+    build: { context: ., dockerfile: services/bed_ward/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: bed-ward-service, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/bed_ward" }
+
+  notification:
+    <<: *svc
+    build: { context: ., dockerfile: services/notification/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: notification-service, SUBSCRIPTION_NAME: notification, ALERT_WEBHOOK_TOKEN: "${ALERT_WEBHOOK_TOKEN}", DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/notification" }
+
+  orchestrator:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: orchestrator, APPROVAL_TIMEOUT_MIN: "${APPROVAL_TIMEOUT_MIN:-120}", DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/agents" }
+  concierge:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: concierge }
+  triage:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: triage }
+  clinical-docs:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: clinical-docs }
+  lab-results:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: lab-results, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/agent_lab_results" }
+  pharmacy-safety:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: pharmacy-safety, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/agent_pharmacy_safety" }
+  billing-insurance:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: billing-insurance }
+  operations:
+    <<: *agent
+    environment: { <<: *agent_env, AGENT_NAME: operations, DATABASE_URL: "postgresql+psycopg://postgres:${PG_PASSWORD}@postgres:5432/agent_operations" }
+
+  gateway:
+    <<: *svc
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    environment: { <<: *env, SERVICE_NAME: api-gateway }
+    ports: ["8088:8000"]

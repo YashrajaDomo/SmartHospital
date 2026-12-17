@@ -1,0 +1,90 @@
+{
+  "D1 pharmacy service outage": {
+    "timeline": [
+      {
+        "t": "2026-12-17T11:33:27+00:00",
+        "event": "inject: deactivate revision sh-pharmacy--0000001 of sh-pharmacy"
+      },
+      {
+        "t": "2026-12-17T11:34:11+00:00",
+        "event": "impact: /stock -> {404: 40}; unrelated /appointments -> {200: 10} (blast radius contained)"
+      },
+      {
+        "t": "2026-12-17T11:59:30+00:00",
+        "event": "detected: alert None"
+      },
+      {
+        "t": "2026-12-17T12:00:24+00:00",
+        "event": "recovered: activate revision; /stock -> {200: 5}"
+      }
+    ],
+    "injected_at": "2026-12-17T11:33:27.765799+00:00",
+    "impact": {
+      "404": 40
+    },
+    "other": {
+      "200": 10
+    },
+    "detected_at": null,
+    "recovered_at": "2026-12-17T12:00:24+00:00",
+    "verify": {
+      "200": 5
+    },
+    "passed": false
+  },
+  "D3 model endpoint failure (concierge)": {
+    "timeline": [
+      {
+        "t": "2026-12-17T11:33:49+00:00",
+        "event": "inject: concierge AOAI_ENDPOINT pointed at an invalid host"
+      },
+      {
+        "t": "2026-12-17T11:35:09+00:00",
+        "event": "impact: chat replies ['fallback', 'fallback', 'fallback', 'fallback', 'fallback', 'fallback', 'fallback', 'fallback'] (rule-based fallback keeps scheduling working)"
+      },
+      {
+        "t": "2026-12-17T11:39:00+00:00",
+        "event": "detected: alert Smart Hospital - llm-errors"
+      },
+      {
+        "t": "2026-12-17T11:40:32+00:00",
+        "event": "recovered: endpoint restored; chat -> 200"
+      }
+    ],
+    "injected_at": "2026-12-17T11:33:27.811130+00:00",
+    "impact": [
+      "fallback",
+      "fallback",
+      "fallback",
+      "fallback",
+      "fallback",
+      "fallback",
+      "fallback",
+      "fallback"
+    ],
+    "detected_at": "2026-12-17T11:38:37.7311099Z",
+    "recovered_at": "2026-12-17T11:40:32+00:00",
+    "passed": true,
+    "time_to_detect_min": 5.2
+  },
+  "D5 notification provider failure": {
+    "timeline": [
+      {
+        "t": "2026-12-17T11:33:55+00:00",
+        "event": "inject: SMS/email provider failing 100% (MOCK_FAILURE_RATE=1.0)"
+      },
+      {
+        "t": "2026-12-17T11:59:50+00:00",
+        "event": "detected: alert None (5 attempts with exponential backoff exhausted)"
+      },
+      {
+        "t": "2026-12-17T12:02:30+00:00",
+        "event": "recovered: provider restored; 0 failed notification(s) redriven; drill message status=None"
+      }
+    ],
+    "injected_at": "2026-12-17T11:33:32.815141+00:00",
+    "detected_at": null,
+    "recovered_at": "2026-12-17T12:02:30+00:00",
+    "passed": false
+  }
+}

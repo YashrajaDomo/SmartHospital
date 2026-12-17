@@ -1,0 +1,527 @@
+{
+ "components": {
+  "schemas": {
+   "Consent": {
+    "properties": {
+     "ai_assistance": {
+      "default": true,
+      "title": "Ai Assistance",
+      "type": "boolean"
+     },
+     "data_processing": {
+      "default": true,
+      "title": "Data Processing",
+      "type": "boolean"
+     },
+     "reminders": {
+      "default": true,
+      "title": "Reminders",
+      "type": "boolean"
+     },
+     "treatment": {
+      "default": true,
+      "title": "Treatment",
+      "type": "boolean"
+     }
+    },
+    "title": "Consent",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "PatientIn": {
+    "properties": {
+     "address": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Address",
+      "type": "string"
+     },
+     "consent": {
+      "$ref": "#/components/schemas/Consent",
+      "default": {
+       "ai_assistance": true,
+       "data_processing": true,
+       "reminders": true,
+       "treatment": true
+      }
+     },
+     "date_of_birth": {
+      "format": "date",
+      "title": "Date Of Birth",
+      "type": "string"
+     },
+     "email": {
+      "default": "",
+      "maxLength": 120,
+      "title": "Email",
+      "type": "string"
+     },
+     "first_name": {
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "First Name",
+      "type": "string"
+     },
+     "gender": {
+      "pattern": "^(female|male|other)$",
+      "title": "Gender",
+      "type": "string"
+     },
+     "insurance_id": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Insurance Id",
+      "type": "string"
+     },
+     "insurer": {
+      "default": "",
+      "maxLength": 60,
+      "title": "Insurer",
+      "type": "string"
+     },
+     "last_name": {
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Last Name",
+      "type": "string"
+     },
+     "phone": {
+      "pattern": "^\\+?[0-9\\- ]{7,20}$",
+      "title": "Phone",
+      "type": "string"
+     },
+     "preferred_channel": {
+      "default": "sms",
+      "pattern": "^(sms|email)$",
+      "title": "Preferred Channel",
+      "type": "string"
+     }
+    },
+    "required": [
+     "first_name",
+     "last_name",
+     "date_of_birth",
+     "gender",
+     "phone"
+    ],
+    "title": "PatientIn",
+    "type": "object"
+   },
+   "PatientUpdate": {
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "consent": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Consent"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "email": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "insurance_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Insurance Id"
+     },
+     "insurer": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Insurer"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "pattern": "^\\+?[0-9\\- ]{7,20}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "preferred_channel": {
+      "anyOf": [
+       {
+        "pattern": "^(sms|email)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Channel"
+     }
+    },
+    "title": "PatientUpdate",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Patient registration, demographics, consent",
+  "title": "patient-service",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/health": {
+   "get": {
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/ready": {
+   "get": {
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ready",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/v1/patients": {
+   "get": {
+    "operationId": "search_v1_patients_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 60,
+       "title": "Q",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Search",
+    "tags": [
+     "patients"
+    ]
+   },
+   "post": {
+    "operationId": "register_v1_patients_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PatientIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Register",
+    "tags": [
+     "patients"
+    ]
+   }
+  },
+  "/v1/patients/{patient_id}": {
+   "get": {
+    "operationId": "get_patient_v1_patients__patient_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Patient",
+    "tags": [
+     "patients"
+    ]
+   },
+   "put": {
+    "operationId": "update_patient_v1_patients__patient_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PatientUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Patient",
+    "tags": [
+     "patients"
+    ]
+   }
+  },
+  "/v1/patients/{patient_id}/contact": {
+   "get": {
+    "description": "Contact details for notification delivery and billing (service-to-service).",
+    "operationId": "contact_v1_patients__patient_id__contact_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Contact",
+    "tags": [
+     "patients"
+    ]
+   }
+  }
+ }
+}

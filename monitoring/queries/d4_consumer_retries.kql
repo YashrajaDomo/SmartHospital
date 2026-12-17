@@ -1,0 +1,3 @@
+AppTraces
+| where Message in ("event.retry", "event.dead_lettered", "event.duplicate_ignored", "event.publish_failed")
+| summarize count() by Message, event_type = tostring(Properties.event_type), AppRoleName

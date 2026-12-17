@@ -1,0 +1,27 @@
+{
+  "D5 notification provider failure": {
+    "timeline": [
+      {
+        "t": "2026-12-17T14:09:55+00:00",
+        "event": "inject: SMS/email provider failing 100% (MOCK_FAILURE_RATE=1.0); faulty revision serving"
+      },
+      {
+        "t": "2026-12-17T14:10:17+00:00",
+        "event": "fault confirmed: N-AC8CF892 failing (attempt 2, ConnectionError)"
+      },
+      {
+        "t": "2026-12-17T14:16:14+00:00",
+        "event": "detected: alert Smart Hospital - notification-dead-letter (5 attempts with exponential backoff exhausted)"
+      },
+      {
+        "t": "2026-12-17T14:19:34+00:00",
+        "event": "recovered: provider restored; 1 failed notification(s) redriven; drill message status=sent"
+      }
+    ],
+    "injected_at": "2026-12-17T14:08:38.908514+00:00",
+    "detected_at": "2026-12-17T14:16:07.9669894Z",
+    "recovered_at": "2026-12-17T14:19:34+00:00",
+    "passed": true,
+    "time_to_detect_min": 7.5
+  }
+}

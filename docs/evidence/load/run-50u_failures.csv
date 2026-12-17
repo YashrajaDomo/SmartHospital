@@ -1,0 +1,8 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /appointments/{id}/cancel,HTTPError('429 Client Error: Too Many Requests for url: POST /appointments/{id}/cancel'),5,2026-12-17T12:17:53Z,2026-12-17T12:18:08Z
+GET,GET /appointments,HTTPError('429 Client Error: Too Many Requests for url: GET /appointments'),4,2026-12-17T12:17:33Z,2026-12-17T12:18:10Z
+GET,GET /departments,HTTPError('429 Client Error: Too Many Requests for url: GET /departments'),8,2026-12-17T12:17:33Z,2026-12-17T12:18:13Z
+GET,GET /slots (search),HTTPError('429 Client Error: Too Many Requests for url: GET /slots (search)'),19,2026-12-17T12:17:32Z,2026-12-17T12:18:17Z
+GET,GET /patients/{id},HTTPError('429 Client Error: Too Many Requests for url: GET /patients/{id}'),2,2026-12-17T12:17:55Z,2026-12-17T12:18:01Z
+POST,POST /appointments (book),CatchResponseError('booking -> 429'),4,2026-12-17T12:17:55Z,2026-12-17T12:18:13Z
+GET,GET /slots (search),RemoteDisconnected('Remote end closed connection without response'),1,2026-12-17T12:17:48Z,2026-12-17T12:17:48Z

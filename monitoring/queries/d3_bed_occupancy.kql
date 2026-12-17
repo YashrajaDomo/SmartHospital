@@ -1,0 +1,4 @@
+AppMetrics
+| where Name == "sh.beds.occupancy_ratio"
+| summarize occupancy = round(avg(Sum / iif(ItemCount == 0, 1, ItemCount)), 3) by bin(TimeGenerated, 15m), ward = tostring(Properties.ward)
+| order by TimeGenerated asc

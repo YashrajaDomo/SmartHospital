@@ -1,0 +1,36 @@
+== 2026-12-17T12:46:42Z deploy-apps v6
+https://sh-gateway.icywater-2df02d32.eastus2.azurecontainerapps.io
+deploy seconds: 81
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+      8 agents:v6	1
+      1 appointment:v6	1
+      1 bed-ward:v6	1
+      1 billing:v6	1
+      1 doctor-staff:v6	1
+      1 emr:v6	1
+      1 gateway:v6	1
+      1 identity:v6	1
+      1 lab:v6	1
+      1 notification:v6	1
+      1 patient:v6	1
+      1 pharmacy:v6	1
+strict-transport-security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'
+== 2026-12-17T12:49:16Z azure e2e --agents
+PASS  SEC 403 wrong role  patient calling pharmacy stock -> 403
+PASS  T2 patient scope  patient1 reading P-1002 -> 403 (audited access.denied)
+PASS  SEC forged token  tampered signature -> 401
+PASS  S1 booking + confirmation  booked A-18E696 2026-12-18T10:30; confirmation notification sent
+FAIL  T1 concurrency 20 parallel  GET /appointments/slots -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-c6ab679c987f"}}
+FAIL  APP-2 reschedule/cancel  GET /appointments/slots -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-c075b442792a"}}
+FAIL  S2 walk-in consultation flow  Server error '500 Internal Server Error' for url 'https://sh-gateway.icywater-2df02d32.eastus2.azurecontainerapps.io/api/v1/auth/login'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+PASS  T6 allergy warning  1 warning(s): allergy:KB-DRUG-004
+PASS  S3/T4 critical value  K=6.9 -> CriticalLabValueDetected -> alert sent in 3.2s -> acknowledged
+PASS  S4/T7 admission-discharge-claim  ADM-8F297B bed W-GEN-A-06 (occupancy 0.133) -> double-admit 409 -> discharged -> INV-E53FEE -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']
+PASS  T3 notification sent once  exactly one confirmation for the booking (idempotent consumer + unique notification key)
+PASS  AG-1 concierge books after confirmation  agent proposed 2 slots; booked A-C6E784 after confirmation
+PASS  AG-2 red flag escalation  red flags ['chest_pain'] -> escalated to nurse
+PASS  AG-3 discharge summary approval  discharge chain: draft AP-B52131 paused for approval -> approved -> {'status': 'done', 'kind': 'summary', 'summary': 'approved', 'billing': 'no invoice yet - billing officer will generate it from accumulated charges', 'notification': 'scheduled'}
+
+12/15 passed

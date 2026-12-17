@@ -1,0 +1,4 @@
+AppMetrics
+| where Name in ("sh.agent.approvals", "sh.agent.approval_wait_ms")
+| summarize value = sum(Sum), n = sum(ItemCount) by Name, agent = tostring(Properties.agent), outcome = tostring(Properties.outcome)
+| extend avg_wait_s = iif(Name == "sh.agent.approval_wait_ms", round(value / n / 1000, 1), real(null))

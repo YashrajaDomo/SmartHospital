@@ -1,0 +1,10 @@
+[D5 notification provider failure] inject: SMS/email provider failing 100% (MOCK_FAILURE_RATE=1.0); faulty revision serving
+[D5 notification provider failure] fault confirmed: N-AC8CF892 failing (attempt 2, ConnectionError)
+[D5 notification provider failure] detected: alert Smart Hospital - notification-dead-letter (5 attempts with exponential backoff exhausted)
+[D5 notification provider failure] recovered: provider restored; 1 failed notification(s) redriven; drill message status=sent
+{
+ "D5 notification provider failure": {
+  "passed": true,
+  "ttd_min": 7.5
+ }
+}

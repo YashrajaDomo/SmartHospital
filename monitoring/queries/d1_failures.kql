@@ -1,0 +1,4 @@
+AppRequests
+| where Success == false
+| summarize failures = count() by AppRoleName, ResultCode, Name
+| top 20 by failures desc

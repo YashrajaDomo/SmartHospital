@@ -1,0 +1,123 @@
+{
+ "version": "Notebook/1.0",
+ "fallbackResourceIds": [],
+ "items": [
+  {
+   "type": 1,
+   "name": "title",
+   "content": {
+    "json": "# CityCare Smart Hospital - 1 - Platform health\nSynthetic data. Aggregates only; no patient content."
+   }
+  },
+  {
+   "type": 9,
+   "name": "params",
+   "content": {
+    "version": "KqlParameterItem/1.0",
+    "parameters": [
+     {
+      "id": "tr",
+      "version": "KqlParameterItem/1.0",
+      "name": "TimeRange",
+      "type": 4,
+      "isRequired": true,
+      "value": {
+       "durationMs": 86400000
+      },
+      "typeSettings": {
+       "selectableValues": [
+        {
+         "durationMs": 3600000
+        },
+        {
+         "durationMs": 21600000
+        },
+        {
+         "durationMs": 86400000
+        },
+        {
+         "durationMs": 604800000
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": 3,
+   "name": "d1_requests_by_service",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Dashboard 1 - request rate and failure rate per service\nAppRequests\n| summarize requests = count(), failures = countif(Success == false) by bin(TimeGenerated, 15m), AppRoleName\n| extend failure_rate = round(todouble(failures) / requests, 4)\n| order by TimeGenerated asc\n",
+    "size": 0,
+    "title": "d1 requests by service",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "timechart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d1_latency_p95",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppRequests\n| summarize p50_ms = percentile(DurationMs, 50), p95_ms = percentile(DurationMs, 95), calls = count() by AppRoleName\n| order by p95_ms desc\n",
+    "size": 0,
+    "title": "d1 latency p95",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d1_failures",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppRequests\n| where Success == false\n| summarize failures = count() by AppRoleName, ResultCode, Name\n| top 20 by failures desc\n",
+    "size": 0,
+    "title": "d1 failures",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d1_container_restarts",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Replica restarts / container lifecycle events from Container Apps system logs\nContainerAppSystemLogs_CL\n| where Reason_s in (\"ContainerTerminated\", \"BackOff\", \"ContainerCrashing\", \"ProbeFailed\", \"ReplicaUnhealthy\") or Log_s has \"restart\"\n| summarize events = count() by ContainerAppName_s, Reason_s\n| order by events desc\n",
+    "size": 0,
+    "title": "d1 container restarts",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d1_availability",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppAvailabilityResults\n| summarize runs = count(), success = countif(Success == true) by Name, Location\n| extend availability = round(todouble(success) / runs, 4)\n",
+    "size": 0,
+    "title": "d1 availability",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  }
+ ]
+}

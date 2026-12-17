@@ -1,0 +1,37 @@
+{
+  "topics": {
+    "patient-events": ["PatientRegistered"],
+    "appointment-events": ["AppointmentBooked", "AppointmentRescheduled", "AppointmentCancelled", "PatientCheckedIn"],
+    "emr-events": ["LabOrdered", "PrescriptionIssued", "EncounterClosed"],
+    "lab-events": ["LabResultReady", "CriticalLabValueDetected"],
+    "pharmacy-events": ["MedicationDispensed", "StockBelowReorderLevel"],
+    "billing-events": ["InvoiceGenerated", "PaymentReceived"],
+    "bed-events": ["PatientAdmitted", "PatientDischarged"]
+  },
+  "subscriptions": [
+    { "topic": "patient-events", "name": "billing", "types": ["PatientRegistered"] },
+    { "topic": "patient-events", "name": "emr", "types": ["PatientRegistered"] },
+    { "topic": "patient-events", "name": "notification", "types": ["PatientRegistered"] },
+    { "topic": "appointment-events", "name": "notification", "types": ["AppointmentBooked", "AppointmentRescheduled", "AppointmentCancelled"] },
+    { "topic": "appointment-events", "name": "doctor-staff", "types": ["AppointmentBooked", "AppointmentRescheduled", "AppointmentCancelled"] },
+    { "topic": "appointment-events", "name": "emr", "types": ["PatientCheckedIn"] },
+    { "topic": "appointment-events", "name": "operations", "types": ["AppointmentBooked", "AppointmentRescheduled", "AppointmentCancelled", "PatientCheckedIn"] },
+    { "topic": "emr-events", "name": "lab", "types": ["LabOrdered"] },
+    { "topic": "emr-events", "name": "pharmacy", "types": ["PrescriptionIssued"] },
+    { "topic": "emr-events", "name": "pharmacy-safety", "types": ["PrescriptionIssued"] },
+    { "topic": "emr-events", "name": "billing", "types": ["EncounterClosed"] },
+    { "topic": "lab-events", "name": "emr", "types": ["LabResultReady"] },
+    { "topic": "lab-events", "name": "notification", "types": ["LabResultReady", "CriticalLabValueDetected"] },
+    { "topic": "lab-events", "name": "lab-results", "types": ["LabResultReady", "CriticalLabValueDetected"] },
+    { "topic": "lab-events", "name": "billing", "types": ["LabResultReady"] },
+    { "topic": "pharmacy-events", "name": "billing", "types": ["MedicationDispensed"] },
+    { "topic": "pharmacy-events", "name": "emr", "types": ["MedicationDispensed"] },
+    { "topic": "pharmacy-events", "name": "notification", "types": ["StockBelowReorderLevel"] },
+    { "topic": "pharmacy-events", "name": "operations", "types": ["StockBelowReorderLevel"] },
+    { "topic": "bed-events", "name": "billing", "types": ["PatientAdmitted", "PatientDischarged"] },
+    { "topic": "bed-events", "name": "emr", "types": ["PatientAdmitted", "PatientDischarged"] },
+    { "topic": "bed-events", "name": "notification", "types": ["PatientAdmitted", "PatientDischarged"] },
+    { "topic": "bed-events", "name": "operations", "types": ["PatientAdmitted", "PatientDischarged"] },
+    { "topic": "billing-events", "name": "notification", "types": ["InvoiceGenerated", "PaymentReceived"] }
+  ]
+}

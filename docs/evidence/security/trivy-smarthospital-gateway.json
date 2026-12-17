@@ -1,0 +1,1209 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2026-12-17T11:38:11.821768799Z",
+  "ArtifactName": "smarthospital-gateway:latest",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "ImageID": "sha256:48a2cfb78675082bd515b8866a0161fd71c1dd06e0010d509a09aba682699436",
+    "DiffIDs": [
+      "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+      "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857",
+      "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6",
+      "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8",
+      "sha256:00d94a7eb63403b96ad812e656d83bf64a9f6b67fd7760569e3e565cb558a972",
+      "sha256:a0b0c347d10e81d746bc9975f99d6d295f020ae3f4a4b7aa8afb32509e05f7c4",
+      "sha256:0f190911a30dee9d9ee5943100b7a2c6b9b9f49eaf7a4ac4c2c0ae2a5bff87f7",
+      "sha256:b624f3f9092b2f312295c512e24b741beaeb67b67fc702651f142a7755ab93b1",
+      "sha256:ddad83c384c77de9f61310deae47fae54f7ae5c61e5b62d7896558dfe604b667",
+      "sha256:42fbc008ce20971ea3332f17c947f47072054624ae06b664bc209f0a58d0e70f",
+      "sha256:862891ab7e0b83a999c7d888330902193304e148d31f5dd5d78b3cb48c1173d8"
+    ],
+    "RepoTags": [
+      "acrsmarthospeurwmj.azurecr.io/gateway:v3",
+      "smarthospital-gateway:latest"
+    ],
+    "RepoDigests": [
+      "acrsmarthospeurwmj.azurecr.io/gateway@sha256:48a2cfb78675082bd515b8866a0161fd71c1dd06e0010d509a09aba682699436",
+      "smarthospital-gateway@sha256:48a2cfb78675082bd515b8866a0161fd71c1dd06e0010d509a09aba682699436"
+    ],
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-17T11:18:32.048376528Z",
+      "history": [
+        {
+          "created": "2026-11-23T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'",
+          "comment": "debuerreotype 0.17"
+        },
+        {
+          "created": "2026-11-24T04:53:52Z",
+          "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:52Z",
+          "created_by": "ENV LANG=C.UTF-8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:52Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tnetbase \t\ttzdata \t; \tapt-get dist-clean # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-24T04:53:52Z",
+          "created_by": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:52Z",
+          "created_by": "ENV PYTHON_VERSION=3.12.16",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T04:53:52Z",
+          "created_by": "ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-11-24T05:02:20Z",
+          "created_by": "RUN /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tdpkg-dev \t\tg++ \t\tgcc \t\tgnupg \t\tlibbluetooth-dev \t\tlibbz2-dev \t\tlibc6-dev \t\tlibdb-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tliblzma-dev \t\tlibncursesw5-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tmake \t\ttk-dev \t\tuuid-dev \t\twget \t\txz-utils \t\tzlib1g-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \twget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc\"; \tGNUPGHOME=\"$(mktemp -d)\"; export GNUPGHOME; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$GPG_KEY\"; \tgpg --batch --verify python.tar.xz.asc python.tar.xz; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" python.tar.xz.asc; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-optimizations \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' \u0026\u0026 echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\"; \tLDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\"; \tcase \"$arch\" in \t\tamd64|arm64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\ti386) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tldconfig; \t\tapt-mark auto '.*' \u003e /dev/null; \tapt-mark manual $savedAptMark; \tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';' \t\t| awk '/=\u003e/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -rt dpkg-query --search \t\t| awk 'sub(\":$\", \"\", $1) { print $1 }' \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tapt-get dist-clean; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-24T05:02:20Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-11-24T05:02:20Z",
+          "created_by": "CMD [\"python3\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-14T07:57:49Z",
+          "created_by": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 STATIC_DIR=/app/static",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-14T07:57:49Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T09:42:13Z",
+          "created_by": "COPY common/requirements.txt /tmp/requirements.txt # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T09:51:38Z",
+          "created_by": "RUN /bin/sh -c pip install -r /tmp/requirements.txt \u0026\u0026 useradd --uid 10001 --create-home app # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T11:17:56Z",
+          "created_by": "COPY common/shcommon /app/shcommon # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T11:17:56Z",
+          "created_by": "COPY events /app/events # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T11:17:57Z",
+          "created_by": "COPY gateway/app /app/app # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T11:18:32Z",
+          "created_by": "COPY /web/dist /app/static # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-17T11:18:32Z",
+          "created_by": "USER 10001",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T11:18:32Z",
+          "created_by": "EXPOSE [8000/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T11:18:32Z",
+          "created_by": "HEALTHCHECK {Test:[CMD-SHELL python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\"] Interval:30s Timeout:3s StartPeriod:0s StartInterval:0s Retries:0}",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-17T11:18:32Z",
+          "created_by": "CMD [\"uvicorn\" \"app.main:app\" \"--host\" \"0.0.0.0\" \"--port\" \"8000\" \"--proxy-headers\" \"--no-access-log\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+          "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857",
+          "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6",
+          "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8",
+          "sha256:00d94a7eb63403b96ad812e656d83bf64a9f6b67fd7760569e3e565cb558a972",
+          "sha256:a0b0c347d10e81d746bc9975f99d6d295f020ae3f4a4b7aa8afb32509e05f7c4",
+          "sha256:0f190911a30dee9d9ee5943100b7a2c6b9b9f49eaf7a4ac4c2c0ae2a5bff87f7",
+          "sha256:b624f3f9092b2f312295c512e24b741beaeb67b67fc702651f142a7755ab93b1",
+          "sha256:ddad83c384c77de9f61310deae47fae54f7ae5c61e5b62d7896558dfe604b667",
+          "sha256:42fbc008ce20971ea3332f17c947f47072054624ae06b664bc209f0a58d0e70f",
+          "sha256:862891ab7e0b83a999c7d888330902193304e148d31f5dd5d78b3cb48c1173d8"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8000",
+          "--proxy-headers",
+          "--no-access-log"
+        ],
+        "Healthcheck": {
+          "Test": [
+            "CMD-SHELL",
+            "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""
+          ],
+          "Interval": 30000000000,
+          "Timeout": 3000000000
+        },
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+          "PYTHON_VERSION=3.12.16",
+          "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "PIP_NO_CACHE_DIR=1",
+          "PIP_DISABLE_PIP_VERSION_CHECK=1",
+          "STATIC_DIR=/app/static"
+        ],
+        "Labels": {
+          "com.docker.compose.project": "smarthospital",
+          "com.docker.compose.service": "gateway",
+          "com.docker.compose.version": "5.5.1"
+        },
+        "User": "10001",
+        "WorkingDir": "/app",
+        "ArgsEscaped": true
+      }
+    }
+  },
+  "Results": [
+    {
+      "Target": "smarthospital-gateway:latest (debian 13.8)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "VendorIDs": [
+            "DSA-6693-1"
+          ],
+          "PkgID": "libc-bin@2.41-12+deb13u5",
+          "PkgName": "libc-bin",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
+            "UID": "98e2c45f71091677"
+          },
+          "InstalledVersion": "2.41-12+deb13u5",
+          "FixedVersion": "2.41-12+deb13u6",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110819",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/9/ALSA-2026-110819.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110775.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-11T18:23:09.797Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-136270",
+          "VendorIDs": [
+            "DSA-6693-1"
+          ],
+          "PkgID": "libc6@2.41-12+deb13u5",
+          "PkgName": "libc6",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u5?arch=amd64\u0026distro=debian-13.8",
+            "UID": "f0600046483843a6"
+          },
+          "InstalledVersion": "2.41-12+deb13u5",
+          "FixedVersion": "2.41-12+deb13u6",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-136270",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "glibc: Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable",
+          "Description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-184",
+            "CWE-270"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.8
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:110773",
+            "https://access.redhat.com/errata/RHSA-2026:110819",
+            "https://access.redhat.com/security/cve/CVE-2026-136270",
+            "https://bugzilla.redhat.com/2564231",
+            "https://bugzilla.redhat.com/2584374",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2564231",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2584374",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-136270",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84243",
+            "https://errata.almalinux.org/9/ALSA-2026-110819.html",
+            "https://errata.rockylinux.org/RLSA-2026:110773",
+            "https://inbox.sourceware.org/libc-announce/14206363-8258-4547-8671-2bba7a6f0067@gotplt.org/T/#u",
+            "https://linux.oracle.com/cve/CVE-2026-136270.html",
+            "https://linux.oracle.com/errata/ELSA-2026-110775.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
+            "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
+            "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7",
+            "https://ubuntu.com/security/notices/USN-9730-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-136270"
+          ],
+          "PublishedDate": "2026-12-08T18:22:36.737Z",
+          "LastModifiedDate": "2026-12-11T18:23:09.797Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "VendorIDs": [
+            "DSA-6682-1"
+          ],
+          "PkgID": "libssl3t64@3.5.9-1~deb13u1",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "2e14479147db5eef"
+          },
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "Description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 2,
+            "julia": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
+            "https://access.redhat.com/security/cve/CVE-2026-107494",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://github.com/advisories/GHSA-9x26-7724-x23j",
+            "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
+            "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
+            "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+            "https://github.com/openssl/openssl/pull/33544",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-107494.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
+            "https://openssl-library.org/news/secadv/20261124.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-107494"
+          ],
+          "PublishedDate": "2026-11-18T12:17:01.347Z",
+          "LastModifiedDate": "2026-11-24T12:17:15.133Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "VendorIDs": [
+            "DSA-6682-1"
+          ],
+          "PkgID": "libssl3t64@3.5.9-1~deb13u1",
+          "PkgName": "libssl3t64",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libssl3t64@3.5.9-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "2e14479147db5eef"
+          },
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "Description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-401"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "julia": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
+            "https://access.redhat.com/security/cve/CVE-2026-124709",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://github.com/advisories/GHSA-v2xh-2vwr-xq7g",
+            "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+            "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
+            "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-124709.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
+            "https://openssl-library.org/news/secadv/20261117.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124709"
+          ],
+          "PublishedDate": "2026-11-17T09:17:27.227Z",
+          "LastModifiedDate": "2026-11-17T22:17:22.377Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124851",
+          "VendorIDs": [
+            "DSA-6657-1"
+          ],
+          "PkgID": "libzstd1@1.5.7+dfsg-1",
+          "PkgName": "libzstd1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libzstd1@1.5.7%2Bdfsg-1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "136ba265c443b679"
+          },
+          "InstalledVersion": "1.5.7+dfsg-1",
+          "FixedVersion": "1.5.7+dfsg-1+deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "zstd: Zstandard Information Disclosure via Uninitialized Buffer",
+          "Description": "An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-226"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 2,
+            "azure": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/24/1",
+            "https://access.redhat.com/errata/RHSA-2026:109203",
+            "https://access.redhat.com/errata/RHSA-2026:109348",
+            "https://access.redhat.com/security/cve/CVE-2026-124851",
+            "https://bugzilla.redhat.com/2576336",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576336",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124851",
+            "https://errata.almalinux.org/9/ALSA-2026-109348.html",
+            "https://errata.rockylinux.org/RLSA-2026:109203",
+            "https://linux.oracle.com/cve/CVE-2026-124851.html",
+            "https://linux.oracle.com/errata/ELSA-2026-115058.html",
+            "https://lists.debian.org/debian-lts-announce/2026/11/msg00073.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124851",
+            "https://ubuntu.com/security/notices/USN-9627-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124851",
+            "https://www.facebook.com/security/advisories/cve-2026-124851"
+          ],
+          "PublishedDate": "2026-11-24T00:17:28.767Z",
+          "LastModifiedDate": "2026-12-08T13:19:00.233Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-150246",
+          "VendorIDs": [
+            "DSA-6714-1"
+          ],
+          "PkgID": "login.defs@1:4.17.4-2",
+          "PkgName": "login.defs",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/login.defs@4.17.4-2?arch=all\u0026distro=debian-13.8\u0026epoch=1",
+            "UID": "b2ebc9108569350a"
+          },
+          "InstalledVersion": "1:4.17.4-2",
+          "FixedVersion": "1:4.17.5-0+deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-150246",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root",
+          "Description": "A flaw was found in shadow-utils. The prefix option processing in the account\nmanagement utilities scans the full command line for the \"--prefix\" option before\nparsing their normal options, and confuses an attacker-controlled argument that\nbegins with \"--prefix=\" as the filesystem prefix for account databases. A local\nattacker able to control a string that a privileged process passes as an argument\nto usermod, such as a user's real name stored by AccountsService, could use this\nflaw, along with a symbolic link race, to overwrite the system password file and\ngain root privileges.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-88"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.8
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/12/15/1",
+            "https://access.redhat.com/security/cve/CVE-2026-150246",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2596984",
+            "https://github.com/Hexxit6/lpe-prefix-symlink",
+            "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157",
+            "https://lists.debian.org/debian-lts-announce/2026/12/msg00033.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-150246",
+            "https://www.cve.org/CVERecord?id=CVE-2026-150246"
+          ],
+          "PublishedDate": "2026-12-15T18:17:58.823Z",
+          "LastModifiedDate": "2026-12-16T17:17:56.037Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "VendorIDs": [
+            "DSA-6682-1"
+          ],
+          "PkgID": "openssl@3.5.9-1~deb13u1",
+          "PkgName": "openssl",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c7d258abf140be7d"
+          },
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6",
+            "DiffID": "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "Description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 2,
+            "julia": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
+            "https://access.redhat.com/security/cve/CVE-2026-107494",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://github.com/advisories/GHSA-9x26-7724-x23j",
+            "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
+            "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
+            "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+            "https://github.com/openssl/openssl/pull/33544",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-107494.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
+            "https://openssl-library.org/news/secadv/20261124.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-107494"
+          ],
+          "PublishedDate": "2026-11-18T12:17:01.347Z",
+          "LastModifiedDate": "2026-11-24T12:17:15.133Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "VendorIDs": [
+            "DSA-6682-1"
+          ],
+          "PkgID": "openssl@3.5.9-1~deb13u1",
+          "PkgName": "openssl",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/openssl@3.5.9-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "c7d258abf140be7d"
+          },
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6",
+            "DiffID": "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "Description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-401"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "julia": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
+            "https://access.redhat.com/security/cve/CVE-2026-124709",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://github.com/advisories/GHSA-v2xh-2vwr-xq7g",
+            "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+            "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
+            "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-124709.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
+            "https://openssl-library.org/news/secadv/20261117.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124709"
+          ],
+          "PublishedDate": "2026-11-17T09:17:27.227Z",
+          "LastModifiedDate": "2026-11-17T22:17:22.377Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "VendorIDs": [
+            "DSA-6682-1"
+          ],
+          "PkgID": "openssl-provider-legacy@3.5.9-1~deb13u1",
+          "PkgName": "openssl-provider-legacy",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "ef378162f67544df"
+          },
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "openssl: OpenSSL: Denial of Service via unbounded QUIC frame queueing",
+          "Description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-770"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "amazon": 2,
+            "julia": 3,
+            "oracle-oval": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
+            "https://access.redhat.com/security/cve/CVE-2026-107494",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://github.com/advisories/GHSA-9x26-7724-x23j",
+            "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
+            "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
+            "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+            "https://github.com/openssl/openssl/pull/33544",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-107494.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
+            "https://openssl-library.org/news/secadv/20261124.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-107494"
+          ],
+          "PublishedDate": "2026-11-18T12:17:01.347Z",
+          "LastModifiedDate": "2026-11-24T12:17:15.133Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "VendorIDs": [
+            "DSA-6682-1"
+          ],
+          "PkgID": "openssl-provider-legacy@3.5.9-1~deb13u1",
+          "PkgName": "openssl-provider-legacy",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1?arch=amd64\u0026distro=debian-13.8",
+            "UID": "ef378162f67544df"
+          },
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": "3.5.10-1~deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "openssl: openssl: Denial of Service via memory leak in QUIC stream handling",
+          "Description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-401"
+          ],
+          "VendorSeverity": {
+            "alma": 3,
+            "julia": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "https://access.redhat.com/errata/RHSA-2026:111466",
+            "https://access.redhat.com/errata/RHSA-2026:111468",
+            "https://access.redhat.com/security/cve/CVE-2026-124709",
+            "https://bugzilla.redhat.com/2570341",
+            "https://bugzilla.redhat.com/2570545",
+            "https://bugzilla.redhat.com/2570663",
+            "https://bugzilla.redhat.com/2570988",
+            "https://bugzilla.redhat.com/2571133",
+            "https://bugzilla.redhat.com/2574243",
+            "https://bugzilla.redhat.com/2574244",
+            "https://bugzilla.redhat.com/2574245",
+            "https://bugzilla.redhat.com/2575874",
+            "https://bugzilla.redhat.com/2576155",
+            "https://bugzilla.redhat.com/2576156",
+            "https://bugzilla.redhat.com/2577810",
+            "https://bugzilla.redhat.com/2583159",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570341",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570545",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570663",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2570988",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2571133",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574243",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574244",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2574245",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2575874",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576155",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2576156",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2577810",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2583159",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107493",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107494",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-107496",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-121482",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124709",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35190",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84785",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-84786",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88822",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-88823",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95690",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
+            "https://errata.almalinux.org/9/ALSA-2026-111466.html",
+            "https://errata.rockylinux.org/RLSA-2026:111468",
+            "https://github.com/advisories/GHSA-v2xh-2vwr-xq7g",
+            "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+            "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
+            "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05",
+            "https://issues.redhat.com/browse/RHEL-289828",
+            "https://linux.oracle.com/cve/CVE-2026-124709.html",
+            "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
+            "https://openssl-library.org/news/secadv/20261117.txt",
+            "https://ubuntu.com/security/notices/USN-9466-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124709"
+          ],
+          "PublishedDate": "2026-11-17T09:17:27.227Z",
+          "LastModifiedDate": "2026-11-17T22:17:22.377Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-150246",
+          "VendorIDs": [
+            "DSA-6714-1"
+          ],
+          "PkgID": "passwd@1:4.17.4-2",
+          "PkgName": "passwd",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/passwd@4.17.4-2?arch=amd64\u0026distro=debian-13.8\u0026epoch=1",
+            "UID": "6e0c6d3bc70472e7"
+          },
+          "InstalledVersion": "1:4.17.4-2",
+          "FixedVersion": "1:4.17.5-0+deb13u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "DiffID": "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-150246",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Title": "shadow-utils: shadow-utils: LPE via AccountsService and shadow-utils - Prefix symlink race to root",
+          "Description": "A flaw was found in shadow-utils. The prefix option processing in the account\nmanagement utilities scans the full command line for the \"--prefix\" option before\nparsing their normal options, and confuses an attacker-controlled argument that\nbegins with \"--prefix=\" as the filesystem prefix for account databases. A local\nattacker able to control a string that a privileged process passes as an argument\nto usermod, such as a user's real name stored by AccountsService, could use this\nflaw, along with a symbolic link race, to overwrite the system password file and\ngain root privileges.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-88"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+              "V3Score": 8.8
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/12/15/1",
+            "https://access.redhat.com/security/cve/CVE-2026-150246",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2596984",
+            "https://github.com/Hexxit6/lpe-prefix-symlink",
+            "https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157",
+            "https://lists.debian.org/debian-lts-announce/2026/12/msg00033.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-150246",
+            "https://www.cve.org/CVERecord?id=CVE-2026-150246"
+          ],
+          "PublishedDate": "2026-12-15T18:17:58.823Z",
+          "LastModifiedDate": "2026-12-16T17:17:56.037Z"
+        }
+      ]
+    },
+    {
+      "Target": "Python",
+      "Class": "lang-pkgs",
+      "Type": "python-pkg"
+    }
+  ]
+}

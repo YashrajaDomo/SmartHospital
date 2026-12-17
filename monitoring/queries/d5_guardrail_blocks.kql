@@ -1,0 +1,4 @@
+AppMetrics
+| where Name == "sh.agent.guardrail_blocks"
+| summarize blocks = sum(Sum) by agent = tostring(Properties.agent), rule = tostring(Properties.rule)
+| order by blocks desc

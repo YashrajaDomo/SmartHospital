@@ -1,0 +1,5 @@
+// Database query duration (SQLAlchemy spans; statement values are never recorded)
+AppDependencies
+| where DependencyType in ("postgresql", "SQL") or Name startswith "SELECT" or Name startswith "INSERT" or Name startswith "UPDATE" or Name has "connect"
+| summarize p95_ms = percentile(DurationMs, 95), query_count = count() by AppRoleName
+| order by p95_ms desc

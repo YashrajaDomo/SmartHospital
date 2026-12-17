@@ -1,0 +1,4 @@
+AppMetrics
+| where Name in ("sh.lab.critical_alerts", "sh.lab.critical_ack_ms", "sh.lab.critical_delivery_ms")
+| summarize total = sum(Sum), count_ = sum(ItemCount) by Name, status = tostring(Properties.status)
+| extend avg_ms = iif(Name endswith "_ms", round(total / count_, 0), real(null))

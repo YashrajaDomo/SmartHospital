@@ -1,0 +1,56 @@
+{
+  "D1 pharmacy service outage": {
+    "timeline": [
+      {
+        "t": "2026-12-17T12:16:11+00:00",
+        "event": "inject: deactivate revision sh-pharmacy--0000002 of sh-pharmacy"
+      },
+      {
+        "t": "2026-12-17T12:16:54+00:00",
+        "event": "impact: /stock -> {503: 40}; unrelated /appointments -> {200: 10} (blast radius contained)"
+      },
+      {
+        "t": "2026-12-17T12:20:41+00:00",
+        "event": "detected: alert Smart Hospital - api-availability-slo"
+      },
+      {
+        "t": "2026-12-17T12:21:31+00:00",
+        "event": "recovered: activate revision; /stock -> {200: 5}"
+      }
+    ],
+    "injected_at": "2026-12-17T12:16:11.707145+00:00",
+    "impact": {
+      "503": 40
+    },
+    "other": {
+      "200": 10
+    },
+    "detected_at": "2026-12-17T12:20:23.2694408Z",
+    "recovered_at": "2026-12-17T12:21:31+00:00",
+    "verify": {
+      "200": 5
+    },
+    "passed": true,
+    "time_to_detect_min": 4.2
+  },
+  "D5 notification provider failure": {
+    "timeline": [
+      {
+        "t": "2026-12-17T12:17:31+00:00",
+        "event": "inject: SMS/email provider failing 100% (MOCK_FAILURE_RATE=1.0); faulty revision serving"
+      },
+      {
+        "t": "2026-12-17T12:42:37+00:00",
+        "event": "detected: alert None (5 attempts with exponential backoff exhausted)"
+      },
+      {
+        "t": "2026-12-17T12:46:05+00:00",
+        "event": "recovered: provider restored; 0 failed notification(s) redriven; drill message status=None"
+      }
+    ],
+    "injected_at": "2026-12-17T12:16:11.876675+00:00",
+    "detected_at": null,
+    "recovered_at": "2026-12-17T12:46:05+00:00",
+    "passed": false
+  }
+}

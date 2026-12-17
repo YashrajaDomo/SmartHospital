@@ -1,0 +1,23 @@
+{
+ "file": "observability-20261217T1220Z.json",
+ "privacy_hits": 0,
+ "trace_services": [],
+ "multi_service_traces": [
+  {
+   "traces": 100454,
+   "multi_service": 1074,
+   "max_services": 8
+  }
+ ],
+ "slo": [
+  {
+   "requests": 2248,
+   "server_errors": 48,
+   "p95_ms": 1558,
+   "availability": 0.97865
+  }
+ ],
+ "metrics": 35,
+ "dashboards_with_data": 30,
+ "dashboard_queries": 31
+}

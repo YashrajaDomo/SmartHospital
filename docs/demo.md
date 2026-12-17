@@ -1,0 +1,17 @@
+# Live demo script (10–15 min, five scenarios)
+
+Run it against the local stack (`docker compose up -d`, then http://localhost:8088) or an Azure deployment. Screenshots are in [screenshots/](screenshots/). The dashboard shots in [screenshots/azure-live/](screenshots/azure-live/) were captured on the live Azure deployment before 2026-12-17 15:03 UTC.
+
+| Time | Step | What to show | Screenshot |
+|---|---|---|---|
+| 0:00 | Sign-in | No demo credentials on the page. *Create account* opens patient self-registration, which creates **patient accounts only**. The light/dark toggle is top right. | [01](screenshots/01-login.png), [02](screenshots/02-register.png) |
+| 1:00 | **S1 Booking (Concierge)** | Patient home and services. Ask "I need a skin doctor tomorrow morning". The Concierge proposes slots and **books nothing until the patient confirms**. | [03](screenshots/03-patient-home.png), [04](screenshots/04-concierge-proposal.png), [05](screenshots/05-concierge-booked.png) |
+| 3:00 | S1 FAQ and safety | "Visiting hours?" is answered from the knowledge base with citations. Chest pain is a red flag: emergency advice and escalation, no booking. The floating assistant is on every page. | [06](screenshots/06-concierge-faq-rag-citation.png), [07](screenshots/07-concierge-red-flag-escalation.png), [08](screenshots/08-patient-floating-assistant.png) |
+| 4:30 | **S2 Walk-in visit** | Front desk checks in. The doctor's queue updates from `PatientCheckedIn`. Consultation: vitals, lab order, prescription. A nurse triage with red-flag rules gives EMERGENCY. | [09](screenshots/09-reception-front-desk.png), [10](screenshots/10-doctor-opd-queue.png), [11](screenshots/11-triage-red-flag-emergency.png) |
+| 6:30 | **S3 Critical lab value** | The lab enters a value beyond the critical limit. `CriticalLabValueDetected` puts a flashing banner on the doctor's screen and the doctor acknowledges (an SLO on Dashboard 3). The Pharmacy Safety agent flags allergies and interactions, and the pharmacist decides. | [12](screenshots/12-lab-worklist.png), [13](screenshots/13-doctor-lab-results-critical.png), [14](screenshots/14-pharmacy-safety-warnings-review.png) |
+| 8:30 | Human approval | Every agent draft waits in the approval queue. The clinician edits, then approves or rejects (a reason is required). | [15](screenshots/15-doctor-approval-review-draft.png) |
+| 9:30 | **S4 Admission → discharge → billing** | Bed board: one bed per patient. Discharge chain: summary draft, doctor approval, `PatientDischarged` saga (bed released, final bill), then billing invoice and claim pre-check. | [16](screenshots/16-nurse-beds-occupancy.png), [17](screenshots/17-doctor-inpatients-discharge-chain.png), [18](screenshots/18-billing-charges-invoices.png), [19](screenshots/19-billing-claims.png) |
+| 11:30 | **S5 Surge and incident** | Run `python scripts/surge.py` (walk-ins and admissions). The Operations agent's daily brief raises surge warnings and cites each figure's source. The SRE console shows the six dashboards with live data, alerts, and a DLQ redrive. | [20](screenshots/20-admin-ai-daily-brief.png), [azure-live/](screenshots/azure-live/) |
+| 13:30 | Incident drill | Walk through one drill from [incident-drill-report.md](incident-drill-report.md): fault injected, alert fired, runbook followed, recovery, then the post-incident review. | — |
+
+Evidence for each step is the automated e2e scenarios S1–S5 (15/15, `tests/e2e/scenarios.py`, [evidence/e2e-results-azure.json](evidence/e2e-results-azure.json)).

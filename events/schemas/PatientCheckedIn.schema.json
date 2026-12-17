@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smarthospital.example/events/PatientCheckedIn.schema.json",
+  "title": "PatientCheckedIn",
+  "description": "Patient checked in at reception / nursing desk (OPD wait starts). Topic: appointment-events. Producer: appointment-service. Subscriptions: emr, operations. Synthetic case study.",
+  "type": "object",
+  "x-topic": "appointment-events",
+  "x-producer": "appointment-service",
+  "x-subscriptions": [
+    "emr",
+    "operations"
+  ],
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "uuid4 hex; idempotency key for consumers"
+    },
+    "event_type": {
+      "const": "PatientCheckedIn"
+    },
+    "event_version": {
+      "const": 1,
+      "description": "Major version; additive changes keep it"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the change was committed"
+    },
+    "producer": {
+      "const": "appointment-service"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "x-correlation-id of the originating request (c-<12 hex>)"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^$|^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C trace context of the producing span, or empty"
+    },
+    "patient_ref": {
+      "type": "string",
+      "pattern": "^$|^p_[0-9a-f]{10}$",
+      "description": "HMAC-SHA256 pseudonym of the patient id for telemetry; empty when not patient-related"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "appointment_id",
+        "patient_id",
+        "doctor_id",
+        "department_id",
+        "time"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "appointment_id": {
+          "type": "string",
+          "description": "Appointment id",
+          "pattern": "^A-[0-9A-F]{6}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "description": "Patient identifier (P-NNNN). Identifier only - never a name.",
+          "pattern": "^P-[0-9]+$"
+        },
+        "doctor_id": {
+          "type": "string",
+          "description": "Doctor id or user subject of the ordering/assigned doctor"
+        },
+        "department_id": {
+          "type": "string",
+          "description": "Department code, e.g. DEP-DERM",
+          "pattern": "^DEP-[A-Z]+$"
+        },
+        "time": {
+          "type": "string",
+          "description": "Check-in time (UTC, ISO 8601)",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

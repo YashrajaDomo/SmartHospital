@@ -1,0 +1,4 @@
+// Admission -> discharge -> invoice saga progress
+AppMetrics
+| where Name == "sh.events.consumed" and tostring(Properties.event_type) in ("PatientAdmitted", "PatientDischarged", "InvoiceGenerated", "EncounterClosed")
+| summarize consumed = sum(Sum) by event_type = tostring(Properties.event_type), service = tostring(Properties.service)

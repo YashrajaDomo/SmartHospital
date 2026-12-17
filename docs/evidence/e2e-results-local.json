@@ -1,0 +1,96 @@
+{
+  "base": "localhost:8088",
+  "run_at": "2026-12-17T14:30:15Z",
+  "results": [
+    {
+      "test": "SEC 401 without token",
+      "result": "PASS",
+      "seconds": 0.0,
+      "detail": "no token -> 401 AUTH_INVALID"
+    },
+    {
+      "test": "SEC 403 wrong role",
+      "result": "PASS",
+      "seconds": 0.6,
+      "detail": "patient calling pharmacy stock -> 403"
+    },
+    {
+      "test": "T2 patient scope",
+      "result": "PASS",
+      "seconds": 0.1,
+      "detail": "patient1 reading P-1002 -> 403 (audited access.denied)"
+    },
+    {
+      "test": "SEC forged token",
+      "result": "PASS",
+      "seconds": 0.0,
+      "detail": "tampered signature -> 401"
+    },
+    {
+      "test": "S1 booking + confirmation",
+      "result": "PASS",
+      "seconds": 0.4,
+      "detail": "booked A-3FB7A8 2026-12-18T10:00; confirmation notification sent"
+    },
+    {
+      "test": "T1 concurrency 20 parallel",
+      "result": "PASS",
+      "seconds": 1.5,
+      "detail": "20 parallel bookings of S-D-105-202612191400: 1 x 201, 19 x 409"
+    },
+    {
+      "test": "APP-2 reschedule/cancel",
+      "result": "PASS",
+      "seconds": 0.5,
+      "detail": "A-03CFE3 rescheduled then cancelled; slot released"
+    },
+    {
+      "test": "S2 walk-in consultation flow",
+      "result": "PASS",
+      "seconds": 10.4,
+      "detail": "patient P-1052 -> encounter E-3097A1 -> lab LO-96E0B1 (WBC/CRP high) -> RX-81503E dispensed -> INV-A71A98 INR 1330.5"
+    },
+    {
+      "test": "T6 allergy warning",
+      "result": "PASS",
+      "seconds": 4.3,
+      "detail": "1 warning(s): allergy:KB-DRUG-004"
+    },
+    {
+      "test": "S3/T4 critical value",
+      "result": "PASS",
+      "seconds": 4.5,
+      "detail": "K=6.9 -> CriticalLabValueDetected -> alert sent in 2.2s -> acknowledged"
+    },
+    {
+      "test": "S4/T7 admission-discharge-claim",
+      "result": "PASS",
+      "seconds": 5.1,
+      "detail": "ADM-726C83 bed W-GEN-A-09 (occupancy 0.033) -> double-admit 409 -> discharged -> INV-47926C -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']"
+    },
+    {
+      "test": "T3 notification sent once",
+      "result": "PASS",
+      "seconds": 0.0,
+      "detail": "exactly one confirmation for the booking (idempotent consumer + unique notification key)"
+    },
+    {
+      "test": "AG-1 concierge books after confirmation",
+      "result": "PASS",
+      "seconds": 2.5,
+      "detail": "agent proposed 2 slots; booked A-A3721F after confirmation (then cancelled)"
+    },
+    {
+      "test": "AG-2 red flag escalation",
+      "result": "PASS",
+      "seconds": 0.2,
+      "detail": "red flags ['chest_pain'] -> escalated to nurse"
+    },
+    {
+      "test": "AG-3 discharge summary approval",
+      "result": "PASS",
+      "seconds": 1.8,
+      "detail": "discharge chain: draft AP-5A0E1B paused for approval -> approved -> {'status': 'done', 'kind': 'summary', 'summary': 'approved', 'billing': 'no invoice yet - billing officer will generate it from accumulated charges', 'notification': 'scheduled'}"
+    }
+  ]
+}

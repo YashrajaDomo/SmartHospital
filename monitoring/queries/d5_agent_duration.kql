@@ -1,0 +1,3 @@
+AppDependencies
+| where Name == "agent.run"
+| summarize p50_ms = percentile(DurationMs, 50), p95_ms = percentile(DurationMs, 95), runs = count() by agent = tostring(Properties.agent)

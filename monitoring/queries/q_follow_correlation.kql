@@ -1,0 +1,5 @@
+// Follow one business flow across services (replace the correlation id)
+AppTraces
+| where tostring(Properties.correlation_id) == "c-REPLACE"
+| project TimeGenerated, AppRoleName, SeverityLevel, Message, event_type = tostring(Properties.event_type)
+| order by TimeGenerated asc

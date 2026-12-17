@@ -1,0 +1,3 @@
+AppMetrics
+| where Name in ("sh.pharmacy.stock_low", "sh.prescriptions.issued", "sh.pharmacy.dispensed", "sh.invoices.generated", "sh.appointments.noshow")
+| summarize value = sum(Sum) by Name

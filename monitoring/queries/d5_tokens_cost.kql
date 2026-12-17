@@ -1,0 +1,5 @@
+// Tokens and estimated cost (gpt-5-nano list price, USD per 1M tokens: 0.05 input, 0.40 output)
+AppMetrics
+| where Name == "sh.llm.tokens"
+| summarize tokens = sum(Sum) by agent = tostring(Properties.agent), token_kind = tostring(Properties.kind), on_day = bin(TimeGenerated, 1d)
+| extend est_cost_usd = round(iif(token_kind == "prompt", tokens * 0.05, tokens * 0.40) / 1000000, 5)

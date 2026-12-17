@@ -1,0 +1,3 @@
+AppAvailabilityResults
+| summarize runs = count(), success = countif(Success == true) by Name, Location
+| extend availability = round(todouble(success) / runs, 4)

@@ -1,0 +1,108 @@
+{
+ "version": "Notebook/1.0",
+ "fallbackResourceIds": [],
+ "items": [
+  {
+   "type": 1,
+   "name": "title",
+   "content": {
+    "json": "# CityCare Smart Hospital - 4 - Messaging and integration\nSynthetic data. Aggregates only; no patient content."
+   }
+  },
+  {
+   "type": 9,
+   "name": "params",
+   "content": {
+    "version": "KqlParameterItem/1.0",
+    "parameters": [
+     {
+      "id": "tr",
+      "version": "KqlParameterItem/1.0",
+      "name": "TimeRange",
+      "type": 4,
+      "isRequired": true,
+      "value": {
+       "durationMs": 86400000
+      },
+      "typeSettings": {
+       "selectableValues": [
+        {
+         "durationMs": 3600000
+        },
+        {
+         "durationMs": 21600000
+        },
+        {
+         "durationMs": 86400000
+        },
+        {
+         "durationMs": 604800000
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": 3,
+   "name": "d4_events_published_consumed",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Dashboard 4 - publish vs consume rate per event type\nAppMetrics\n| where Name in (\"sh.events.published\", \"sh.events.consumed\")\n| summarize events = sum(Sum) by bin(TimeGenerated, 15m), Name, event_type = tostring(Properties.event_type)\n| order by TimeGenerated asc\n",
+    "size": 0,
+    "title": "d4 events published consumed",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "timechart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d4_dead_lettered",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name == \"sh.events.dead_lettered\"\n| summarize dead_lettered = sum(Sum) by event_type = tostring(Properties.event_type), service = tostring(Properties.service)\n",
+    "size": 0,
+    "title": "d4 dead lettered",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d4_event_latency",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name == \"sh.events.latency_ms\"\n| summarize avg_latency_ms = round(sum(Sum) / sum(ItemCount), 0), max_latency_ms = max(Max), events = sum(ItemCount) by event_type = tostring(Properties.event_type)\n| order by avg_latency_ms desc\n",
+    "size": 0,
+    "title": "d4 event latency",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d4_consumer_retries",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppTraces\n| where Message in (\"event.retry\", \"event.dead_lettered\", \"event.duplicate_ignored\", \"event.publish_failed\")\n| summarize count() by Message, event_type = tostring(Properties.event_type), AppRoleName\n",
+    "size": 0,
+    "title": "d4 consumer retries",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  }
+ ]
+}

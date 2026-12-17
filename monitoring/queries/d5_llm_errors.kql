@@ -1,0 +1,4 @@
+AppMetrics
+| where Name in ("sh.llm.errors", "sh.llm.latency_ms")
+| summarize value = sum(Sum), n = sum(ItemCount) by Name, code = tostring(Properties.code)
+| extend avg_latency_ms = iif(Name == "sh.llm.latency_ms", round(value / n, 0), real(null))

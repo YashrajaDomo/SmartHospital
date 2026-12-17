@@ -1,0 +1,6 @@
+union (AppRequests | where Success == false | project TimeGenerated, AppRoleName, what = Name, code = ResultCode),
+      (AppExceptions | project TimeGenerated, AppRoleName, what = ProblemId, code = ""),
+      (AppTraces | where SeverityLevel >= 3 | project TimeGenerated, AppRoleName, what = Message, code = tostring(Properties.error_code))
+| where TimeGenerated > ago(1h)
+| summarize n = count() by AppRoleName, what, code
+| order by n desc

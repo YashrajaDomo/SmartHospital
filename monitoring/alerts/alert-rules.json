@@ -1,0 +1,66 @@
+[
+ {
+  "name": "api-availability-slo",
+  "sev": 1,
+  "window": "PT15M",
+  "threshold": 0,
+  "desc": "SLO 99.5% - 5xx ratio above 1% (runbook: RB-1)",
+  "q": "AppRequests | summarize total=count(), failed=countif(toint(ResultCode) >= 500) | where total > 20 | extend ratio = todouble(failed)/total | where ratio > 0.01"
+ },
+ {
+  "name": "api-latency-p95",
+  "sev": 2,
+  "window": "PT15M",
+  "threshold": 0,
+  "desc": "SLO p95 < 1500 ms for business APIs (runbook: RB-2)",
+  "q": "AppRequests | where AppRoleName !endswith \"-agent\" | summarize p95=percentile(DurationMs,95), n=count() by AppRoleName | where n > 20 and p95 > 1500"
+ },
+ {
+  "name": "events-dead-lettered",
+  "sev": 2,
+  "window": "PT15M",
+  "threshold": 0,
+  "desc": "Any event dead-lettered (runbook: RB-3)",
+  "q": "AppTraces | where Message == \"event.dead_lettered\""
+ },
+ {
+  "name": "critical-lab-ack-late",
+  "sev": 1,
+  "window": "PT5M",
+  "threshold": 0,
+  "desc": "Critical lab value not acknowledged in 5 min (runbook: RB-4)",
+  "q": "AppTraces | where Message == \"lab.critical_alert_late\""
+ },
+ {
+  "name": "llm-errors",
+  "sev": 2,
+  "window": "PT15M",
+  "threshold": 5,
+  "desc": "More than 5 model errors / rate limits in 15 min (runbook: RB-5)",
+  "q": "AppTraces | where Message == \"llm.error\""
+ },
+ {
+  "name": "auth-failure-spike",
+  "sev": 2,
+  "window": "PT5M",
+  "threshold": 20,
+  "desc": "More than 20 auth failures in 5 min - possible brute force (runbook: RB-6)",
+  "q": "AppTraces | where Message in (\"auth.login_failed\", \"access.denied\")"
+ },
+ {
+  "name": "approval-expired",
+  "sev": 3,
+  "window": "PT30M",
+  "threshold": 0,
+  "desc": "Human approval expired without decision (runbook: RB-7)",
+  "q": "AppTraces | where Message == \"approval.expired\""
+ },
+ {
+  "name": "notification-dead-letter",
+  "sev": 3,
+  "window": "PT15M",
+  "threshold": 0,
+  "desc": "Notification failed after 5 attempts, parked for redrive (runbook: RB-8)",
+  "q": "AppTraces | where Message == \"notification.failed\""
+ }
+]

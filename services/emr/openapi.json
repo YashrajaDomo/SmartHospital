@@ -1,0 +1,1155 @@
+{
+ "components": {
+  "schemas": {
+   "AllergyIn": {
+    "properties": {
+     "allergen": {
+      "maxLength": 40,
+      "minLength": 2,
+      "title": "Allergen",
+      "type": "string"
+     },
+     "severity": {
+      "default": "moderate",
+      "pattern": "^(low|moderate|high)$",
+      "title": "Severity",
+      "type": "string"
+     }
+    },
+    "required": [
+     "allergen"
+    ],
+    "title": "AllergyIn",
+    "type": "object"
+   },
+   "AmendIn": {
+    "properties": {
+     "complaints": {
+      "anyOf": [
+       {
+        "maxLength": 4000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Complaints"
+     },
+     "diagnosis": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diagnosis"
+     },
+     "diagnosis_code": {
+      "anyOf": [
+       {
+        "maxLength": 16,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Diagnosis Code"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "maxLength": 4000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan"
+     }
+    },
+    "title": "AmendIn",
+    "type": "object"
+   },
+   "ApproveIn": {
+    "properties": {
+     "approve": {
+      "default": true,
+      "title": "Approve",
+      "type": "boolean"
+     },
+     "content": {
+      "maxLength": 8000,
+      "minLength": 10,
+      "title": "Content",
+      "type": "string"
+     }
+    },
+    "required": [
+     "content"
+    ],
+    "title": "ApproveIn",
+    "type": "object"
+   },
+   "CloseIn": {
+    "properties": {
+     "diagnosis": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Diagnosis",
+      "type": "string"
+     },
+     "diagnosis_code": {
+      "default": "",
+      "maxLength": 16,
+      "title": "Diagnosis Code",
+      "type": "string"
+     }
+    },
+    "title": "CloseIn",
+    "type": "object"
+   },
+   "EncounterIn": {
+    "properties": {
+     "appointment_id": {
+      "default": "",
+      "title": "Appointment Id",
+      "type": "string"
+     },
+     "complaints": {
+      "default": "",
+      "maxLength": 2000,
+      "title": "Complaints",
+      "type": "string"
+     },
+     "department_id": {
+      "default": "DEP-GM",
+      "title": "Department Id",
+      "type": "string"
+     },
+     "kind": {
+      "default": "opd",
+      "pattern": "^(opd|ipd)$",
+      "title": "Kind",
+      "type": "string"
+     },
+     "patient_id": {
+      "title": "Patient Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "patient_id"
+    ],
+    "title": "EncounterIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "OrderIn": {
+    "properties": {
+     "tests": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Tests",
+      "type": "array"
+     }
+    },
+    "required": [
+     "tests"
+    ],
+    "title": "OrderIn",
+    "type": "object"
+   },
+   "RxIn": {
+    "properties": {
+     "encounter_id": {
+      "title": "Encounter Id",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/RxItem"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "required": [
+     "encounter_id",
+     "items"
+    ],
+    "title": "RxIn",
+    "type": "object"
+   },
+   "RxItem": {
+    "properties": {
+     "days": {
+      "maximum": 90.0,
+      "minimum": 1.0,
+      "title": "Days",
+      "type": "integer"
+     },
+     "dose_mg": {
+      "maximum": 10000.0,
+      "minimum": 0.0,
+      "title": "Dose Mg",
+      "type": "number"
+     },
+     "drug_id": {
+      "title": "Drug Id",
+      "type": "string"
+     },
+     "frequency_per_day": {
+      "maximum": 6.0,
+      "minimum": 1.0,
+      "title": "Frequency Per Day",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "drug_id",
+     "dose_mg",
+     "frequency_per_day",
+     "days"
+    ],
+    "title": "RxItem",
+    "type": "object"
+   },
+   "SummaryIn": {
+    "properties": {
+     "admission_id": {
+      "default": "",
+      "title": "Admission Id",
+      "type": "string"
+     },
+     "content": {
+      "maxLength": 8000,
+      "minLength": 10,
+      "title": "Content",
+      "type": "string"
+     },
+     "encounter_id": {
+      "default": "",
+      "title": "Encounter Id",
+      "type": "string"
+     },
+     "kind": {
+      "pattern": "^(encounter|discharge)$",
+      "title": "Kind",
+      "type": "string"
+     },
+     "patient_id": {
+      "title": "Patient Id",
+      "type": "string"
+     },
+     "sources": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "patient_id",
+     "kind",
+     "content"
+    ],
+    "title": "SummaryIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "VitalsIn": {
+    "properties": {
+     "bp_diastolic": {
+      "maximum": 160.0,
+      "minimum": 30.0,
+      "title": "Bp Diastolic",
+      "type": "integer"
+     },
+     "bp_systolic": {
+      "maximum": 260.0,
+      "minimum": 50.0,
+      "title": "Bp Systolic",
+      "type": "integer"
+     },
+     "pulse": {
+      "maximum": 250.0,
+      "minimum": 20.0,
+      "title": "Pulse",
+      "type": "integer"
+     },
+     "respiratory_rate": {
+      "default": 16,
+      "maximum": 60.0,
+      "minimum": 4.0,
+      "title": "Respiratory Rate",
+      "type": "integer"
+     },
+     "spo2": {
+      "maximum": 100.0,
+      "minimum": 50.0,
+      "title": "Spo2",
+      "type": "integer"
+     },
+     "temperature_c": {
+      "maximum": 44.0,
+      "minimum": 30.0,
+      "title": "Temperature C",
+      "type": "number"
+     }
+    },
+    "required": [
+     "bp_systolic",
+     "bp_diastolic",
+     "pulse",
+     "temperature_c",
+     "spo2"
+    ],
+    "title": "VitalsIn",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Encounters, vitals, notes, allergies, orders, prescriptions, summaries",
+  "title": "emr-service",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/health": {
+   "get": {
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/ready": {
+   "get": {
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ready",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/v1/encounters": {
+   "get": {
+    "operationId": "list_encounters_v1_encounters_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "patient_id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Patient Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "appointment_id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Appointment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Encounters",
+    "tags": [
+     "emr"
+    ]
+   },
+   "post": {
+    "operationId": "open_encounter_v1_encounters_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EncounterIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Open Encounter",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/encounters/{encounter_id}": {
+   "get": {
+    "operationId": "get_encounter_v1_encounters__encounter_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "encounter_id",
+      "required": true,
+      "schema": {
+       "title": "Encounter Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Encounter",
+    "tags": [
+     "emr"
+    ]
+   },
+   "put": {
+    "operationId": "amend_v1_encounters__encounter_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "encounter_id",
+      "required": true,
+      "schema": {
+       "title": "Encounter Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AmendIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Amend",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/encounters/{encounter_id}/close": {
+   "post": {
+    "operationId": "close_v1_encounters__encounter_id__close_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "encounter_id",
+      "required": true,
+      "schema": {
+       "title": "Encounter Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CloseIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Close",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/encounters/{encounter_id}/orders": {
+   "post": {
+    "operationId": "order_tests_v1_encounters__encounter_id__orders_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "encounter_id",
+      "required": true,
+      "schema": {
+       "title": "Encounter Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Order Tests",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/encounters/{encounter_id}/vitals": {
+   "post": {
+    "operationId": "add_vitals_v1_encounters__encounter_id__vitals_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "encounter_id",
+      "required": true,
+      "schema": {
+       "title": "Encounter Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VitalsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Vitals",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/prescriptions": {
+   "post": {
+    "operationId": "prescribe_v1_prescriptions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RxIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Prescribe",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/prescriptions/{prescription_id}": {
+   "get": {
+    "operationId": "get_prescription_v1_prescriptions__prescription_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "prescription_id",
+      "required": true,
+      "schema": {
+       "title": "Prescription Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Prescription",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/records/{patient_id}": {
+   "get": {
+    "operationId": "get_record_v1_records__patient_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Record",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/records/{patient_id}/allergies": {
+   "get": {
+    "operationId": "get_allergies_v1_records__patient_id__allergies_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Allergies",
+    "tags": [
+     "emr"
+    ]
+   },
+   "post": {
+    "operationId": "add_allergy_v1_records__patient_id__allergies_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AllergyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Allergy",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/records/{patient_id}/summary": {
+   "get": {
+    "description": "Patient view: only doctor-approved summaries and prescriptions.",
+    "operationId": "patient_summary_v1_records__patient_id__summary_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "patient_id",
+      "required": true,
+      "schema": {
+       "title": "Patient Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patient Summary",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/summaries": {
+   "get": {
+    "operationId": "list_summaries_v1_summaries_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "patient_id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Patient Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Status",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Summaries",
+    "tags": [
+     "emr"
+    ]
+   },
+   "post": {
+    "operationId": "create_summary_v1_summaries_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SummaryIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Summary",
+    "tags": [
+     "emr"
+    ]
+   }
+  },
+  "/v1/summaries/{summary_id}/decision": {
+   "post": {
+    "operationId": "decide_summary_v1_summaries__summary_id__decision_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "summary_id",
+      "required": true,
+      "schema": {
+       "title": "Summary Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApproveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decide Summary",
+    "tags": [
+     "emr"
+    ]
+   }
+  }
+ }
+}

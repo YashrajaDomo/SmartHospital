@@ -1,0 +1,1377 @@
+{
+  "timestamp": "2026-12-17T15:37:39.963Z",
+  "base_url": "http://localhost:5174",
+  "summary": {
+    "total": 273,
+    "pass": 273,
+    "fail": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "name": "login: no demo personas / credentials / quick-login on the page",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "login: empty submit shows inline validation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "login: wrong password shows \"Incorrect username or password\"",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "login: show/hide password toggles the field type",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "register: /register page reachable from sign-in",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "register: shows patient-only note",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "register: client-side validation flags empty required fields",
+      "status": "pass",
+      "detail": "7 invalid fields"
+    },
+    {
+      "name": "register: password confirmation mismatch is caught",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "register: new user ui1797521416183 created (201) and signed in automatically",
+      "status": "pass",
+      "detail": "status=201"
+    },
+    {
+      "name": "register: new account lands on the patient home",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "logout: returns to sign-in and clears the session",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "register: new user can sign back in",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "register: public endpoint rejects a staff role (role: doctor -> 422)",
+      "status": "pass",
+      "detail": "status=422"
+    },
+    {
+      "name": "auth flows: no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: dark mode toggles on and persists after reload",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: light mode toggles back and persists after reload",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: theme checks no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: dark mode toggles on and persists after reload",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: light mode toggles back and persists after reload",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: theme checks no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre: AI providers card (operator-only) is shown on Observability",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: dark-sre-observability renders in dark mode without errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: dark-doctor-dashboard renders in dark mode without errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: dark-sre-observability renders in dark mode without errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: dark-doctor-dashboard renders in dark mode without errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page / (Home) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page /book (Book visit) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page /assistant (AI assistant) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page /results (Lab results) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page /bills (Bills) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page /settings (Preferences) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "patient1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "6 open, 2 locked"
+    },
+    {
+      "name": "patient1: hub tile link opens /settings",
+      "status": "pass",
+      "detail": "at /settings"
+    },
+    {
+      "name": "patient1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "patient1: panel stays open with its messages after navigating to /book",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "patient1: forbidden /beds redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "patient1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: page / (Front desk) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: page /register (Register) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: page /patients (Patients) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: page /assistant (AI assistant) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "reception1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "3 open, 5 locked"
+    },
+    {
+      "name": "reception1: hub tile link opens /patients",
+      "status": "pass",
+      "detail": "at /patients"
+    },
+    {
+      "name": "reception1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "reception1: panel stays open with its messages after navigating to /register",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "reception1: forbidden /approvals redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "reception1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: page / (My OPD) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: page /approvals (Approvals) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: page /inpatients (In-patients) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: page /triage (AI triage) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: page /labs (Lab results) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "doctor1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "4 open, 4 locked"
+    },
+    {
+      "name": "doctor1: hub tile link opens /",
+      "status": "pass",
+      "detail": "at /"
+    },
+    {
+      "name": "doctor1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "doctor1: panel stays open with its messages after navigating to /approvals",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "doctor1: forbidden /stock redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "doctor1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: page / (Triage) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: page /beds (Beds & wards) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: page /inpatients (In-patients) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "nurse1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "2 open, 6 locked"
+    },
+    {
+      "name": "nurse1: hub tile link opens /beds",
+      "status": "pass",
+      "detail": "at /beds"
+    },
+    {
+      "name": "nurse1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "nurse1: panel stays open with its messages after navigating to /beds",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "nurse1: forbidden /approvals redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "nurse1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: page / (Lab worklist) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: page /critical (Critical alerts) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "labtech1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "1 open, 7 locked"
+    },
+    {
+      "name": "labtech1: hub tile link opens /",
+      "status": "pass",
+      "detail": "at /"
+    },
+    {
+      "name": "labtech1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "labtech1: panel stays open with its messages after navigating to /critical",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "labtech1: forbidden /bills redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "labtech1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: page / (Rx queue) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: page /stock (Stock) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "pharmacist1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "2 open, 6 locked"
+    },
+    {
+      "name": "pharmacist1: hub tile link opens /",
+      "status": "pass",
+      "detail": "at /"
+    },
+    {
+      "name": "pharmacist1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "pharmacist1: panel stays open with its messages after navigating to /stock",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "pharmacist1: forbidden /observability redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "pharmacist1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: page / (Billing) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: page /claims (Claims) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: page /approvals (Approvals) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "billing1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "2 open, 6 locked"
+    },
+    {
+      "name": "billing1: hub tile link opens /",
+      "status": "pass",
+      "detail": "at /"
+    },
+    {
+      "name": "billing1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "billing1: panel stays open with its messages after navigating to /claims",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "billing1: forbidden /beds redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "billing1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: page / (Operations) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: page /approvals (Approvals) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: page /beds (Beds & wards) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: page /observability (Observability) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "admin1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "3 open, 5 locked"
+    },
+    {
+      "name": "admin1: hub tile link opens /",
+      "status": "pass",
+      "detail": "at /"
+    },
+    {
+      "name": "admin1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "admin1: panel stays open with its messages after navigating to /approvals",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "admin1: forbidden /dead-letters redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "admin1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: login",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: page / (Observability) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: page /alerts (Alerts) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: page /dead-letters (Notifications) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: page /services (Services) renders",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: /services shows 8 service tiles",
+      "status": "pass",
+      "detail": "tiles=8"
+    },
+    {
+      "name": "sre1: hub links only to the role's own pages; unavailable tiles have no link",
+      "status": "pass",
+      "detail": "2 open, 6 locked"
+    },
+    {
+      "name": "sre1: hub tile link opens /dead-letters",
+      "status": "pass",
+      "detail": "at /dead-letters"
+    },
+    {
+      "name": "sre1: AI FAB visible with aria-label + tooltip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: FAB opens assistant panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: focus moves into panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: Esc closes panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "sre1: panel stays open with its messages after navigating to /alerts",
+      "status": "pass",
+      "detail": "msgs 2->2"
+    },
+    {
+      "name": "sre1: forbidden /bills redirects to /",
+      "status": "pass",
+      "detail": "landed on /"
+    },
+    {
+      "name": "sre1: no uncaught page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "error state: HTTP 500 shows \"Can't reach the server\" + Retry",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "error state: Retry reloads data after recovery",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "error state: HTTP 403 shows \"You don't have access to this\"",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "error state: no page errors / crash during failures",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "modal: role=dialog, aria-modal, aria-labelledby",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "modal: focus moves into dialog on open",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "modal: close button has accessible name",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "approvals: draft shows the workflow cue and no AI badge",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "modal: AI FAB hidden while a modal is open",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "modal: Escape closes dialog",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "a11y: prefers-reduced-motion disables shimmer animation",
+      "status": "pass",
+      "detail": "animation-name=none"
+    },
+    {
+      "name": "a11y: login inputs have associated labels",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: login has no horizontal overflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: services-hub-patient no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: patient-home no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: patient-chat no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: patient1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: doctor-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: doctor-approvals no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: doctor1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: nurse-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: nurse1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: admin-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: services-hub-admin no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: admin1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: pharmacy-queue no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: pharmacist1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: sre-observability no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "desktop: sre1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: login has no horizontal overflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: services-hub-patient no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: patient-home no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: patient-chat no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: patient1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: doctor-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: doctor-approvals no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: doctor1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: nurse-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: nurse1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: admin-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: services-hub-admin no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: admin1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: pharmacy-queue no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: pharmacist1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: sre-observability no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "tablet: sre1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: login has no horizontal overflow",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: patient1 top nav visible with current item highlighted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: patient1 sign-out reachable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: services-hub-patient no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: patient-home no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: patient-chat no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: patient1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: doctor1 top nav visible with current item highlighted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: doctor1 sign-out reachable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: doctor-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: doctor-approvals no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: doctor1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: nurse1 top nav visible with current item highlighted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: nurse1 sign-out reachable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: nurse-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: nurse1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: admin1 top nav visible with current item highlighted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: admin1 sign-out reachable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: admin-dashboard no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: services-hub-admin no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: admin1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: pharmacist1 top nav visible with current item highlighted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: pharmacist1 sign-out reachable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: pharmacy-queue no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: pharmacist1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: sre1 top nav visible with current item highlighted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: sre1 sign-out reachable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: sre-observability no horizontal page overflow",
+      "status": "pass",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: sre1 no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: patient concierge answers \"What are the visiting hours?\"",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: no AI / fallback badges or \"unavailable\"/\"rule-based\" text shown to the patient",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: panel header keeps the patient-safety disclaimer",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: Clear conversation resets the panel to the greeting",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: typing indicator shows while a reply is pending",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: patient panel no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: admin copilot \"Daily operations brief\" returns an agent result",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: no AI / fallback badges in the admin copilot",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: admin copilot no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: patient concierge answers \"What are the visiting hours?\"",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: no AI / fallback badges or \"unavailable\"/\"rule-based\" text shown to the patient",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: panel header keeps the patient-safety disclaimer",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: Clear conversation resets the panel to the greeting",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: typing indicator shows while a reply is pending",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: patient panel no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: admin copilot \"Daily operations brief\" returns an agent result",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: no AI / fallback badges in the admin copilot",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: admin copilot no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: FAB does not overlap primary action",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: toast visible and not under the FAB",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: with panel open, toast moves clear of the panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: overlap checks no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "desktop: last table row clears the FAB when scrolled to bottom",
+      "status": "pass",
+      "detail": "row bottom 767 / fab top 824"
+    },
+    {
+      "name": "tablet: FAB does not overlap primary action",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: toast visible and not under the FAB",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: with panel open, toast moves clear of the panel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: overlap checks no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tablet: last table row clears the FAB when scrolled to bottom",
+      "status": "pass",
+      "detail": "row bottom 979 / fab top 1036"
+    },
+    {
+      "name": "mobile: FAB does not overlap primary action",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: FAB does not overlap mobile nav",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: toast visible and not under the FAB",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: overlap checks no page errors",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "mobile: last table row clears the FAB when scrolled to bottom",
+      "status": "pass",
+      "detail": "row bottom 711 / fab top 772"
+    }
+  ]
+}

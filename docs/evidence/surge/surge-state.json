@@ -1,0 +1,177 @@
+{
+ "started_at": "2026-12-17T15:07:55+00:00",
+ "appointments": [
+  "A-F7169B",
+  "A-AC4AD2",
+  "A-464BC7",
+  "A-0A7408",
+  "A-96865B",
+  "A-D15377",
+  "A-2DD9C3",
+  "A-468D4B",
+  "A-827002",
+  "A-28A7DD",
+  "A-4FCA2C",
+  "A-1E2F74"
+ ],
+ "admissions": [
+  "ADM-B55008",
+  "ADM-904F96",
+  "ADM-46E1E8",
+  "ADM-C8AF29",
+  "ADM-C2E4A1",
+  "ADM-2E1179",
+  "ADM-BD4D34",
+  "ADM-1A7B2E",
+  "ADM-1D49E8",
+  "ADM-A72D2E",
+  "ADM-DA550C",
+  "ADM-68C35D",
+  "ADM-8FAB31",
+  "ADM-6C5F4B",
+  "ADM-256073",
+  "ADM-44857E",
+  "ADM-7B9B6F",
+  "ADM-D2335C",
+  "ADM-762173",
+  "ADM-842146",
+  "ADM-F42B79"
+ ],
+ "figures_before": [
+  {
+   "name": "appointments_today",
+   "value": 9,
+   "source": "appointment-service GET /v1/appointments/stats"
+  },
+  {
+   "name": "no_show_rate",
+   "value": 0.0,
+   "source": "appointment-service GET /v1/appointments/stats"
+  },
+  {
+   "name": "patients_waiting_now",
+   "value": 0,
+   "source": "appointment-service GET /v1/appointments/stats"
+  },
+  {
+   "name": "max_avg_wait_minutes",
+   "value": 0.0,
+   "source": "appointment-service GET /v1/appointments/stats",
+   "detail": {
+    "DEP-GM": 0.0
+   }
+  },
+  {
+   "name": "bed_occupancy",
+   "value": 0.0,
+   "source": "bed-ward-service GET /v1/occupancy",
+   "detail": {
+    "W-GEN-A": 0.0,
+    "W-GEN-B": 0.0,
+    "W-ICU": 0.0,
+    "W-PAED": 0.0
+   }
+  },
+  {
+   "name": "drugs_below_reorder",
+   "value": 1,
+   "source": "pharmacy MCP get_stock_alerts",
+   "detail": [
+    "Hydrocortisone cream 1%"
+   ]
+  }
+ ],
+ "occupancy_after": {
+  "wards": [
+   {
+    "ward_id": "W-GEN-A",
+    "ward": "General Ward A",
+    "beds": 10,
+    "occupied": 1,
+    "occupancy_ratio": 0.1
+   },
+   {
+    "ward_id": "W-GEN-B",
+    "ward": "General Ward B",
+    "beds": 10,
+    "occupied": 10,
+    "occupancy_ratio": 1.0
+   },
+   {
+    "ward_id": "W-ICU",
+    "ward": "Intensive Care",
+    "beds": 4,
+    "occupied": 4,
+    "occupancy_ratio": 1.0
+   },
+   {
+    "ward_id": "W-PAED",
+    "ward": "Paediatric Ward",
+    "beds": 6,
+    "occupied": 6,
+    "occupancy_ratio": 1.0
+   }
+  ],
+  "total_beds": 30,
+  "occupied": 21,
+  "occupancy_ratio": 0.7,
+  "source": "bed-ward-service GET /v1/occupancy"
+ },
+ "brief": {
+  "brief": "Operations brief (template): appointments_today=13; no_show_rate=0.0; patients_waiting_now=12; max_avg_wait_minutes=0.0; bed_occupancy=0.7; drugs_below_reorder=1. 10 or more patients waiting in OPD - add a floating doctor or open an extra counter. Some medicines are below reorder level - raise purchase orders.",
+  "figures": [
+   {
+    "name": "appointments_today",
+    "value": 13,
+    "source": "appointment-service GET /v1/appointments/stats"
+   },
+   {
+    "name": "no_show_rate",
+    "value": 0.0,
+    "source": "appointment-service GET /v1/appointments/stats"
+   },
+   {
+    "name": "patients_waiting_now",
+    "value": 12,
+    "source": "appointment-service GET /v1/appointments/stats"
+   },
+   {
+    "name": "max_avg_wait_minutes",
+    "value": 0.0,
+    "source": "appointment-service GET /v1/appointments/stats",
+    "detail": {
+     "DEP-GM": 0.0
+    }
+   },
+   {
+    "name": "bed_occupancy",
+    "value": 0.7,
+    "source": "bed-ward-service GET /v1/occupancy",
+    "detail": {
+     "W-GEN-A": 0.1,
+     "W-GEN-B": 1.0,
+     "W-ICU": 1.0,
+     "W-PAED": 1.0
+    }
+   },
+   {
+    "name": "drugs_below_reorder",
+    "value": 1,
+    "source": "pharmacy MCP get_stock_alerts",
+    "detail": [
+     "Hydrocortisone cream 1%"
+    ]
+   }
+  ],
+  "surge_warnings": [
+   "10 or more patients waiting in OPD - add a floating doctor or open an extra counter.",
+   "Some medicines are below reorder level - raise purchase orders."
+  ],
+  "surge": true,
+  "ai_generated": true,
+  "agent": "operations",
+  "autonomy": "L1",
+  "thread_id": "operations:4c868db303d2"
+ },
+ "finished_at": "2026-12-17T15:08:32+00:00"
+}

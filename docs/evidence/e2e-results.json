@@ -1,0 +1,78 @@
+{
+  "base": "host.docker.internal:8088",
+  "run_at": "2026-12-17T16:19:52Z",
+  "results": [
+    {
+      "test": "SEC 401 without token",
+      "result": "PASS",
+      "seconds": 0.1,
+      "detail": "no token -> 401 AUTH_INVALID"
+    },
+    {
+      "test": "SEC 403 wrong role",
+      "result": "PASS",
+      "seconds": 0.3,
+      "detail": "patient calling pharmacy stock -> 403"
+    },
+    {
+      "test": "T2 patient scope",
+      "result": "PASS",
+      "seconds": 0.1,
+      "detail": "patient1 reading P-1002 -> 403 (audited access.denied)"
+    },
+    {
+      "test": "SEC forged token",
+      "result": "PASS",
+      "seconds": 0.0,
+      "detail": "tampered signature -> 401"
+    },
+    {
+      "test": "S1 booking + confirmation",
+      "result": "PASS",
+      "seconds": 0.3,
+      "detail": "booked A-F82FEB 2026-12-18T11:30; confirmation notification sent"
+    },
+    {
+      "test": "T1 concurrency 20 parallel",
+      "result": "PASS",
+      "seconds": 1.3,
+      "detail": "20 parallel bookings of S-D-106-202612191400: 1 x 201, 19 x 409"
+    },
+    {
+      "test": "APP-2 reschedule/cancel",
+      "result": "PASS",
+      "seconds": 0.6,
+      "detail": "A-3AAED7 rescheduled then cancelled; slot released"
+    },
+    {
+      "test": "S2 walk-in consultation flow",
+      "result": "PASS",
+      "seconds": 9.3,
+      "detail": "patient P-1097 -> encounter E-DC24F7 -> lab LO-8E8428 (WBC/CRP high) -> RX-F2E703 dispensed -> INV-C7F61D INR 1330.5"
+    },
+    {
+      "test": "T6 allergy warning",
+      "result": "PASS",
+      "seconds": 0.1,
+      "detail": "prescription RX-24A0B6 issued (agent check runs with --agents)"
+    },
+    {
+      "test": "S3/T4 critical value",
+      "result": "PASS",
+      "seconds": 2.6,
+      "detail": "K=6.9 -> CriticalLabValueDetected -> alert raised in 0.2s -> acknowledged"
+    },
+    {
+      "test": "S4/T7 admission-discharge-claim",
+      "result": "PASS",
+      "seconds": 5.2,
+      "detail": "ADM-C059E0 bed W-GEN-A-01 (occupancy 0.733) -> double-admit 409 -> discharged -> INV-100F2F -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']"
+    },
+    {
+      "test": "T3 notification sent once",
+      "result": "PASS",
+      "seconds": 0.1,
+      "detail": "exactly one confirmation for the booking (idempotent consumer + unique notification key)"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smarthospital.example/events/InvoiceGenerated.schema.json",
+  "title": "InvoiceGenerated",
+  "description": "An itemised invoice was generated from unbilled charges. Topic: billing-events. Producer: billing-service. Subscriptions: notification. Synthetic case study.",
+  "type": "object",
+  "x-topic": "billing-events",
+  "x-producer": "billing-service",
+  "x-subscriptions": [
+    "notification"
+  ],
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "uuid4 hex; idempotency key for consumers"
+    },
+    "event_type": {
+      "const": "InvoiceGenerated"
+    },
+    "event_version": {
+      "const": 1,
+      "description": "Major version; additive changes keep it"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the change was committed"
+    },
+    "producer": {
+      "const": "billing-service"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "x-correlation-id of the originating request (c-<12 hex>)"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^$|^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C trace context of the producing span, or empty"
+    },
+    "patient_ref": {
+      "type": "string",
+      "pattern": "^$|^p_[0-9a-f]{10}$",
+      "description": "HMAC-SHA256 pseudonym of the patient id for telemetry; empty when not patient-related"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "invoice_id",
+        "patient_id",
+        "amount",
+        "type"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "invoice_id": {
+          "type": "string",
+          "description": "Invoice id",
+          "pattern": "^INV-[0-9A-F]{6}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "description": "Patient identifier (P-NNNN). Identifier only - never a name.",
+          "pattern": "^P-[0-9]+$"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Invoice total incl. tax, INR"
+        },
+        "type": {
+          "type": "string",
+          "description": "Invoice type",
+          "enum": [
+            "opd",
+            "ipd"
+          ]
+        }
+      }
+    }
+  }
+}

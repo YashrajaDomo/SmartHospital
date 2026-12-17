@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smarthospital.example/events/LabResultReady.schema.json",
+  "title": "LabResultReady",
+  "description": "Results were entered for a lab order (amount = sum of test prices). Topic: lab-events. Producer: lab-service. Subscriptions: emr, notification, lab-results, billing. Synthetic case study.",
+  "type": "object",
+  "x-topic": "lab-events",
+  "x-producer": "lab-service",
+  "x-subscriptions": [
+    "emr",
+    "notification",
+    "lab-results",
+    "billing"
+  ],
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "uuid4 hex; idempotency key for consumers"
+    },
+    "event_type": {
+      "const": "LabResultReady"
+    },
+    "event_version": {
+      "const": 1,
+      "description": "Major version; additive changes keep it"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the change was committed"
+    },
+    "producer": {
+      "const": "lab-service"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "x-correlation-id of the originating request (c-<12 hex>)"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^$|^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C trace context of the producing span, or empty"
+    },
+    "patient_ref": {
+      "type": "string",
+      "pattern": "^$|^p_[0-9a-f]{10}$",
+      "description": "HMAC-SHA256 pseudonym of the patient id for telemetry; empty when not patient-related"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "order_id",
+        "encounter_id",
+        "patient_id",
+        "doctor_id",
+        "result_ref",
+        "abnormal",
+        "critical",
+        "tests",
+        "amount"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "Lab order id"
+        },
+        "encounter_id": {
+          "type": "string",
+          "description": "Encounter id"
+        },
+        "patient_id": {
+          "type": "string",
+          "description": "Patient identifier (P-NNNN). Identifier only - never a name.",
+          "pattern": "^P-[0-9]+$"
+        },
+        "doctor_id": {
+          "type": "string",
+          "description": "Doctor id or user subject of the ordering/assigned doctor"
+        },
+        "result_ref": {
+          "type": "string",
+          "description": "Reference to the result in the lab service (lab:<order_id>); values are never in the event",
+          "pattern": "^lab:"
+        },
+        "abnormal": {
+          "type": "boolean"
+        },
+        "critical": {
+          "type": "boolean"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "HB",
+              "WBC",
+              "PLT",
+              "GLU",
+              "K",
+              "NA",
+              "CREAT",
+              "TROP",
+              "CRP"
+            ]
+          },
+          "minItems": 1,
+          "description": "Lab test codes"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Lab charge in INR"
+        }
+      }
+    }
+  }
+}

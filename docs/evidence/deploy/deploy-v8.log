@@ -1,0 +1,23 @@
+== 2026-12-17T14:01:55Z push v8 (agents rebuilt; others = v7 retag)
+acrsmarthospeurwmj.azurecr.io/agents:v8
+https://sh-gateway.icywater-2df02d32.eastus2.azurecontainerapps.io
+deploy seconds: 81
+== 2026-12-17T14:06:20Z azure e2e --agents
+PASS  SEC 401 without token  no token -> 401 AUTH_INVALID
+PASS  SEC 403 wrong role  patient calling pharmacy stock -> 403
+PASS  T2 patient scope  patient1 reading P-1002 -> 403 (audited access.denied)
+PASS  SEC forged token  tampered signature -> 401
+PASS  S1 booking + confirmation  booked A-CDC74F 2026-12-18T11:00; confirmation notification sent
+PASS  T1 concurrency 20 parallel  20 parallel bookings of S-D-105-202612191530: 1 x 201, 19 x 409
+PASS  APP-2 reschedule/cancel  A-185033 rescheduled then cancelled; slot released
+PASS  S2 walk-in consultation flow  patient P-1049 -> encounter E-D02CB8 -> lab LO-237141 (WBC/CRP high) -> RX-55DA47 dispensed -> INV-FE61A8 INR 1330.5
+PASS  T6 allergy warning  1 warning(s): allergy:KB-DRUG-004
+PASS  S3/T4 critical value  K=6.9 -> CriticalLabValueDetected -> alert sent in 0.9s -> acknowledged
+PASS  S4/T7 admission-discharge-claim  ADM-79B28F bed W-GEN-A-08 (occupancy 0.133) -> double-admit 409 -> discharged -> INV-958A4D -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']
+PASS  T3 notification sent once  exactly one confirmation for the booking (idempotent consumer + unique notification key)
+PASS  AG-1 concierge books after confirmation  agent proposed 2 slots; booked A-6E64F2 after confirmation
+PASS  AG-2 red flag escalation  red flags ['chest_pain'] -> escalated to nurse
+PASS  AG-3 discharge summary approval  discharge chain: draft AP-FBDCE8 paused for approval -> approved -> {'status': 'done', 'kind': 'summary', 'summary': 'approved', 'billing': 'no invoice yet - billing officer will generate it from accumulated charges', 'notification': 'scheduled'}
+
+15/15 passed
+2026-12-17T14:27:30Z gateway -> v9 (Services Hub, navy/teal theme, floating assistant); other apps stay v8

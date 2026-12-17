@@ -1,0 +1,4 @@
+AppMetrics
+| where Name in ("sh.rag.latency_ms", "sh.rag.empty")
+| summarize value = sum(Sum), n = sum(ItemCount) by Name, agent = tostring(Properties.agent)
+| extend avg_latency_ms = iif(Name == "sh.rag.latency_ms", round(value / n, 0), real(null))

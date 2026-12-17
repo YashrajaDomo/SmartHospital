@@ -1,0 +1,4 @@
+AppTraces
+| where tostring(Properties.audit) == "True" or tostring(Properties.audit) == "true"
+| summarize audit_events = count() by bin(TimeGenerated, 15m), AppRoleName
+| order by TimeGenerated asc

@@ -1,0 +1,4 @@
+// Dashboard 5 - runs by agent and status
+AppMetrics
+| where Name == "sh.agent.runs"
+| summarize runs = sum(Sum) by agent = tostring(Properties.agent), status = tostring(Properties.status)

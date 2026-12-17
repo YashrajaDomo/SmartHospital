@@ -1,0 +1,38 @@
+== 2026-12-17T12:53:57Z build all + push v7
+19
+pushed tag v7 to acrsmarthospeurwmj.azurecr.io
+ Container smarthospital-billing-insurance-1 Started 
+== 2026-12-17T12:57:39Z deploy-apps v7
+https://sh-gateway.icywater-2df02d32.eastus2.azurecontainerapps.io
+deploy seconds: 81
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+      8 agents:v7
+      1 appointment:v7
+      1 bed-ward:v7
+      1 billing:v7
+      1 doctor-staff:v7
+      1 emr:v7
+      1 gateway:v7
+      1 identity:v7
+      1 lab:v7
+      1 notification:v7
+      1 patient:v7
+      1 pharmacy:v7
+== 2026-12-17T13:00:46Z azure e2e --agents
+PASS  SEC 401 without token  no token -> 401 AUTH_INVALID
+PASS  SEC 403 wrong role  patient calling pharmacy stock -> 403
+PASS  T2 patient scope  patient1 reading P-1002 -> 403 (audited access.denied)
+PASS  SEC forged token  tampered signature -> 401
+PASS  S1 booking + confirmation  booked A-811C6E 2026-12-18T11:00; confirmation notification sent
+PASS  T1 concurrency 20 parallel  20 parallel bookings of S-D-106-202612191530: 1 x 201, 19 x 409
+PASS  APP-2 reschedule/cancel  A-BC3CDE rescheduled then cancelled; slot released
+PASS  S2 walk-in consultation flow  patient P-1047 -> encounter E-D5D00F -> lab LO-CA587A (WBC/CRP high) -> RX-8BE85F dispensed -> INV-6C6C95 INR 1330.5
+PASS  T6 allergy warning  1 warning(s): allergy:KB-DRUG-004
+PASS  S3/T4 critical value  K=6.9 -> CriticalLabValueDetected -> alert sent in 1.1s -> acknowledged
+PASS  S4/T7 admission-discharge-claim  ADM-1F8544 bed W-GEN-A-07 (occupancy 0.133) -> double-admit 409 -> discharged -> INV-493640 -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']
+PASS  T3 notification sent once  exactly one confirmation for the booking (idempotent consumer + unique notification key)
+FAIL  AG-1 concierge books after confirmation  POST /chat -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-2c5565a6e00b"}}
+FAIL  AG-2 red flag escalation  POST /agents/triage/invoke -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-93d9ec0db049"}}
+FAIL  AG-3 discharge summary approval  POST /flows/discharge -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-1fe756914110"}}
+
+12/15 passed

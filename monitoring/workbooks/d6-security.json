@@ -1,0 +1,123 @@
+{
+ "version": "Notebook/1.0",
+ "fallbackResourceIds": [],
+ "items": [
+  {
+   "type": 1,
+   "name": "title",
+   "content": {
+    "json": "# CityCare Smart Hospital - 6 - Security and privacy\nSynthetic data. Aggregates only; no patient content."
+   }
+  },
+  {
+   "type": 9,
+   "name": "params",
+   "content": {
+    "version": "KqlParameterItem/1.0",
+    "parameters": [
+     {
+      "id": "tr",
+      "version": "KqlParameterItem/1.0",
+      "name": "TimeRange",
+      "type": 4,
+      "isRequired": true,
+      "value": {
+       "durationMs": 86400000
+      },
+      "typeSettings": {
+       "selectableValues": [
+        {
+         "durationMs": 3600000
+        },
+        {
+         "durationMs": 21600000
+        },
+        {
+         "durationMs": 86400000
+        },
+        {
+         "durationMs": 604800000
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": 3,
+   "name": "d6_auth_failures",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Dashboard 6 - failed logins and token errors\nAppMetrics\n| where Name == \"sh.auth.failures\"\n| summarize failures = sum(Sum) by bin(TimeGenerated, 15m), reason = tostring(Properties.reason), service = tostring(Properties.service)\n| order by TimeGenerated asc\n",
+    "size": 0,
+    "title": "d6 auth failures",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "timechart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d6_forbidden_by_role",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppTraces\n| where Message == \"access.denied\"\n| summarize attempts = count() by role = tostring(Properties.user_role), AppRoleName, reason = tostring(Properties.reason)\n| order by attempts desc\n",
+    "size": 0,
+    "title": "d6 forbidden by role",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d6_restricted_access_by_role",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppTraces\n| where Message == \"audit.record_access\"\n| summarize accesses = count() by role = tostring(Properties.user_role), resource = tostring(Properties.resource), action = tostring(Properties.action)\n| order by accesses desc\n",
+    "size": 0,
+    "title": "d6 restricted access by role",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d6_after_hours",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Access to restricted records outside 08:00-20:00 IST\nAppTraces\n| where Message == \"audit.record_access\"\n| extend ist_hour = datetime_part(\"hour\", TimeGenerated + 5h + 30m)\n| where ist_hour < 8 or ist_hour >= 20\n| summarize after_hours = count() by role = tostring(Properties.user_role), resource = tostring(Properties.resource)\n",
+    "size": 0,
+    "title": "d6 after hours",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "table",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d6_audit_volume",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppTraces\n| where tostring(Properties.audit) == \"True\" or tostring(Properties.audit) == \"true\"\n| summarize audit_events = count() by bin(TimeGenerated, 15m), AppRoleName\n| order by TimeGenerated asc\n",
+    "size": 0,
+    "title": "d6 audit volume",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "timechart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  }
+ ]
+}

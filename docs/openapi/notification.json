@@ -1,0 +1,413 @@
+{
+ "components": {
+  "schemas": {
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "NotifyIn": {
+    "properties": {
+     "message": {
+      "maxLength": 1000,
+      "minLength": 3,
+      "title": "Message",
+      "type": "string"
+     },
+     "patient_id": {
+      "title": "Patient Id",
+      "type": "string"
+     },
+     "ref": {
+      "default": "",
+      "title": "Ref",
+      "type": "string"
+     },
+     "template": {
+      "default": "custom",
+      "pattern": "^(custom|discharge_instructions|bill_explanation)$",
+      "title": "Template",
+      "type": "string"
+     }
+    },
+    "required": [
+     "patient_id",
+     "message"
+    ],
+    "title": "NotifyIn",
+    "type": "object"
+   },
+   "StaffNotifyIn": {
+    "properties": {
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     },
+     "recipient_id": {
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Recipient Id",
+      "type": "string"
+     },
+     "recipient_type": {
+      "default": "doctor",
+      "pattern": "^(doctor|staff)$",
+      "title": "Recipient Type",
+      "type": "string"
+     },
+     "source_event_id": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Source Event Id",
+      "type": "string"
+     },
+     "template": {
+      "pattern": "^(critical_lab_value|lab_result_ready|custom|stock_low)$",
+      "title": "Template",
+      "type": "string"
+     }
+    },
+    "required": [
+     "recipient_id",
+     "template"
+    ],
+    "title": "StaffNotifyIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "description": "Templates, reminders, mock SMS/email, delivery status, alert webhook",
+  "title": "notification-service",
+  "version": "1.0.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/health": {
+   "get": {
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/ready": {
+   "get": {
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ready",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/v1/alerts": {
+   "get": {
+    "operationId": "alert_inbox_v1_alerts_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Alert Inbox",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/v1/notifications": {
+   "get": {
+    "operationId": "list_notifications_v1_notifications_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "recipient_id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Recipient Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Notifications",
+    "tags": [
+     "notifications"
+    ]
+   },
+   "post": {
+    "operationId": "create_v1_notifications_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NotifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/v1/notifications/staff": {
+   "post": {
+    "description": "Page a doctor or staff queue (used by agents, e.g. critical lab value). Idempotent per source event + template.",
+    "operationId": "notify_staff_v1_notifications_staff_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StaffNotifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Notify Staff",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/v1/notifications/{notification_id}": {
+   "get": {
+    "operationId": "get_notification_v1_notifications__notification_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "notification_id",
+      "required": true,
+      "schema": {
+       "title": "Notification Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Notification",
+    "tags": [
+     "notifications"
+    ]
+   }
+  },
+  "/v1/notifications/{notification_id}/redrive": {
+   "post": {
+    "operationId": "redrive_v1_notifications__notification_id__redrive_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "notification_id",
+      "required": true,
+      "schema": {
+       "title": "Notification Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Redrive",
+    "tags": [
+     "notifications"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,3 @@
+AppMetrics
+| where Name == "sh.events.dead_lettered"
+| summarize dead_lettered = sum(Sum) by event_type = tostring(Properties.event_type), service = tostring(Properties.service)

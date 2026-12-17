@@ -1,0 +1,153 @@
+{
+ "version": "Notebook/1.0",
+ "fallbackResourceIds": [],
+ "items": [
+  {
+   "type": 1,
+   "name": "title",
+   "content": {
+    "json": "# CityCare Smart Hospital - 5 - Agent health\nSynthetic data. Aggregates only; no patient content."
+   }
+  },
+  {
+   "type": 9,
+   "name": "params",
+   "content": {
+    "version": "KqlParameterItem/1.0",
+    "parameters": [
+     {
+      "id": "tr",
+      "version": "KqlParameterItem/1.0",
+      "name": "TimeRange",
+      "type": 4,
+      "isRequired": true,
+      "value": {
+       "durationMs": 86400000
+      },
+      "typeSettings": {
+       "selectableValues": [
+        {
+         "durationMs": 3600000
+        },
+        {
+         "durationMs": 21600000
+        },
+        {
+         "durationMs": 86400000
+        },
+        {
+         "durationMs": 604800000
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_agent_runs",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Dashboard 5 - runs by agent and status\nAppMetrics\n| where Name == \"sh.agent.runs\"\n| summarize runs = sum(Sum) by agent = tostring(Properties.agent), status = tostring(Properties.status)\n",
+    "size": 0,
+    "title": "d5 agent runs",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_agent_duration",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppDependencies\n| where Name == \"agent.run\"\n| summarize p50_ms = percentile(DurationMs, 50), p95_ms = percentile(DurationMs, 95), runs = count() by agent = tostring(Properties.agent)\n",
+    "size": 0,
+    "title": "d5 agent duration",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_guardrail_blocks",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name == \"sh.agent.guardrail_blocks\"\n| summarize blocks = sum(Sum) by agent = tostring(Properties.agent), rule = tostring(Properties.rule)\n| order by blocks desc\n",
+    "size": 0,
+    "title": "d5 guardrail blocks",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_approvals",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name in (\"sh.agent.approvals\", \"sh.agent.approval_wait_ms\")\n| summarize value = sum(Sum), n = sum(ItemCount) by Name, agent = tostring(Properties.agent), outcome = tostring(Properties.outcome)\n| extend avg_wait_s = iif(Name == \"sh.agent.approval_wait_ms\", round(value / n / 1000, 1), real(null))\n",
+    "size": 0,
+    "title": "d5 approvals",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_tokens_cost",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "// Tokens and estimated cost (gpt-5-nano list price, USD per 1M tokens: 0.05 input, 0.40 output)\nAppMetrics\n| where Name == \"sh.llm.tokens\"\n| summarize tokens = sum(Sum) by agent = tostring(Properties.agent), token_kind = tostring(Properties.kind), on_day = bin(TimeGenerated, 1d)\n| extend est_cost_usd = round(iif(token_kind == \"prompt\", tokens * 0.05, tokens * 0.40) / 1000000, 5)\n",
+    "size": 0,
+    "title": "d5 tokens cost",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "timechart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_llm_errors",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name in (\"sh.llm.errors\", \"sh.llm.latency_ms\")\n| summarize value = sum(Sum), n = sum(ItemCount) by Name, code = tostring(Properties.code)\n| extend avg_latency_ms = iif(Name == \"sh.llm.latency_ms\", round(value / n, 0), real(null))\n",
+    "size": 0,
+    "title": "d5 llm errors",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  },
+  {
+   "type": 3,
+   "name": "d5_rag",
+   "customWidth": "50",
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "AppMetrics\n| where Name in (\"sh.rag.latency_ms\", \"sh.rag.empty\")\n| summarize value = sum(Sum), n = sum(ItemCount) by Name, agent = tostring(Properties.agent)\n| extend avg_latency_ms = iif(Name == \"sh.rag.latency_ms\", round(value / n, 0), real(null))\n",
+    "size": 0,
+    "title": "d5 rag",
+    "queryType": 0,
+    "resourceType": "microsoft.operationalinsights/workspaces",
+    "visualization": "barchart",
+    "timeContextFromParameter": "TimeRange"
+   }
+  }
+ ]
+}

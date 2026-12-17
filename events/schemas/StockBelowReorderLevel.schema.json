@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smarthospital.example/events/StockBelowReorderLevel.schema.json",
+  "title": "StockBelowReorderLevel",
+  "description": "A dispense took a drug to or below its reorder level. Not patient-related (patient_ref is empty). Topic: pharmacy-events. Producer: pharmacy-service. Subscriptions: notification, operations. Synthetic case study.",
+  "type": "object",
+  "x-topic": "pharmacy-events",
+  "x-producer": "pharmacy-service",
+  "x-subscriptions": [
+    "notification",
+    "operations"
+  ],
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "uuid4 hex; idempotency key for consumers"
+    },
+    "event_type": {
+      "const": "StockBelowReorderLevel"
+    },
+    "event_version": {
+      "const": 1,
+      "description": "Major version; additive changes keep it"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the change was committed"
+    },
+    "producer": {
+      "const": "pharmacy-service"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "x-correlation-id of the originating request (c-<12 hex>)"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^$|^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C trace context of the producing span, or empty"
+    },
+    "patient_ref": {
+      "type": "string",
+      "pattern": "^$|^p_[0-9a-f]{10}$",
+      "description": "HMAC-SHA256 pseudonym of the patient id for telemetry; empty when not patient-related"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "drug_id",
+        "level",
+        "reorder_level",
+        "category"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "drug_id": {
+          "type": "string",
+          "description": "Drug id"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Stock after dispensing"
+        },
+        "reorder_level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Configured reorder level"
+        },
+        "category": {
+          "type": "string",
+          "description": "Drug category, e.g. antibiotic"
+        }
+      }
+    }
+  }
+}

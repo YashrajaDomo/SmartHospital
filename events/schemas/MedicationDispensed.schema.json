@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smarthospital.example/events/MedicationDispensed.schema.json",
+  "title": "MedicationDispensed",
+  "description": "A verified prescription was dispensed and stock decremented. Topic: pharmacy-events. Producer: pharmacy-service. Subscriptions: billing, emr. Synthetic case study.",
+  "type": "object",
+  "x-topic": "pharmacy-events",
+  "x-producer": "pharmacy-service",
+  "x-subscriptions": [
+    "billing",
+    "emr"
+  ],
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "uuid4 hex; idempotency key for consumers"
+    },
+    "event_type": {
+      "const": "MedicationDispensed"
+    },
+    "event_version": {
+      "const": 1,
+      "description": "Major version; additive changes keep it"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the change was committed"
+    },
+    "producer": {
+      "const": "pharmacy-service"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "x-correlation-id of the originating request (c-<12 hex>)"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^$|^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C trace context of the producing span, or empty"
+    },
+    "patient_ref": {
+      "type": "string",
+      "pattern": "^$|^p_[0-9a-f]{10}$",
+      "description": "HMAC-SHA256 pseudonym of the patient id for telemetry; empty when not patient-related"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "prescription_id",
+        "patient_id",
+        "encounter_id",
+        "items",
+        "amount"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "prescription_id": {
+          "type": "string",
+          "description": "Prescription id"
+        },
+        "patient_id": {
+          "type": "string",
+          "description": "Patient identifier (P-NNNN). Identifier only - never a name.",
+          "pattern": "^P-[0-9]+$"
+        },
+        "encounter_id": {
+          "type": "string",
+          "description": "Encounter id"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "drug_id",
+              "name",
+              "quantity",
+              "amount"
+            ],
+            "properties": {
+              "drug_id": {
+                "type": "string",
+                "description": "Drug id"
+              },
+              "name": {
+                "type": "string",
+                "description": "Drug name (reference data, not a person)"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Units dispensed"
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Line amount in INR"
+              }
+            }
+          }
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total dispensed amount in INR"
+        }
+      }
+    }
+  }
+}

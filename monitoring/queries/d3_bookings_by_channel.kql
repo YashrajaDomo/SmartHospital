@@ -1,0 +1,4 @@
+// Dashboard 3 - appointments booked by channel and department
+AppMetrics
+| where Name == "sh.appointments.booked"
+| summarize booked = sum(Sum) by channel = tostring(Properties.channel), department = tostring(Properties.department)

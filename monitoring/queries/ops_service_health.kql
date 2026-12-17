@@ -1,0 +1,6 @@
+// Failure rate and p95 per service (last window)
+AppRequests
+| summarize total = count(), failed = countif(Success == false), p95_ms = percentile(DurationMs, 95) by AppRoleName
+| extend failure_rate = round(todouble(failed) / total, 4)
+| project AppRoleName, total, failed, failure_rate, p95_ms
+| order by failure_rate desc

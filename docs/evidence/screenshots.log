@@ -1,0 +1,38 @@
+saved ../docs/screenshots/01-login.png
+saved ../docs/screenshots/02-patient-home.png
+saved ../docs/screenshots/03-patient-book-slots.png
+saved ../docs/screenshots/04-patient-book-confirm.png
+saved ../docs/screenshots/05-concierge-proposal.png
+patient1 locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByPlaceholder('Type a message…')[22m
+
+saved ../docs/screenshots/06-patient1-error.png
+saved ../docs/screenshots/07-reception-front-desk.png
+saved ../docs/screenshots/08-reception-register.png
+saved ../docs/screenshots/09-reception-patient-search.png
+saved ../docs/screenshots/10-doctor-opd-queue.png
+saved ../docs/screenshots/11-doctor-approvals-queue.png
+saved ../docs/screenshots/12-doctor-approval-review-draft.png
+saved ../docs/screenshots/13-doctor-inpatients-discharge-chain.png
+saved ../docs/screenshots/14-triage-routine-suggestion.png
+saved ../docs/screenshots/15-doctor-lab-results-critical.png
+saved ../docs/screenshots/16-triage-red-flag-emergency.png
+saved ../docs/screenshots/17-nurse-beds-occupancy.png
+saved ../docs/screenshots/18-lab-worklist.png
+saved ../docs/screenshots/19-lab-critical-alerts.png
+saved ../docs/screenshots/20-pharmacy-queue-ai-safety.png
+saved ../docs/screenshots/21-pharmacy-safety-warnings-review.png
+saved ../docs/screenshots/22-pharmacy-stock.png
+saved ../docs/screenshots/23-billing-charges-invoices.png
+saved ../docs/screenshots/24-billing-claims.png
+saved ../docs/screenshots/25-admin-operations.png
+saved ../docs/screenshots/26-admin-ai-daily-brief.png
+saved ../docs/screenshots/27-sre-dashboard-1-platform-health.png
+saved ../docs/screenshots/28-sre-dashboard-2-api-performance.png
+saved ../docs/screenshots/29-sre-dashboard-3-clinical-workflow.png
+saved ../docs/screenshots/30-sre-dashboard-4-messaging-integration.png
+saved ../docs/screenshots/31-sre-dashboard-5-agent-health.png
+saved ../docs/screenshots/32-sre-dashboard-6-security-privacy.png
+saved ../docs/screenshots/33-sre-alerts.png
+saved ../docs/screenshots/34-sre-notifications-redrive.png

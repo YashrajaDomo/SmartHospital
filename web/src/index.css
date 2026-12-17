@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Medical teal - primary */
+  --color-brand-50: #eaf7f4; --color-brand-100: #cdeee7; --color-brand-200: #9edfd2; --color-brand-300: #63c9b8; --color-brand-400: #2fb5a1;
+  --color-brand-500: #0e9f8e; --color-brand-600: #0b8577; --color-brand-700: #0a6b61; --color-brand-800: #0b554e; --color-brand-900: #0a403b;
+  /* Deep navy - structure, headings, sidebar */
+  --color-navy-50: #f2f5fa; --color-navy-100: #dfe6f0; --color-navy-200: #bccadd; --color-navy-300: #8ea4c2; --color-navy-400: #6580a6;
+  --color-navy-500: #46628b; --color-navy-600: #2c4a75; --color-navy-700: #1b3b66; --color-navy-800: #12305a; --color-navy-900: #0b1f3a; --color-navy-950: #07152a;
+  --color-mint: #eaf7f4; --color-canvas: #f5f8fa;
+  --color-ink: #0b1f3a;
+}
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-slate-800 antialiased; font-feature-settings: "cv11", "ss01"; }
+h1, h2, h3 { letter-spacing: -0.011em; }
+@layer components {
+  .card { @apply bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(11,31,58,0.04),0_6px_20px_-10px_rgba(11,31,58,0.10)]; }
+  .input { @apply w-full rounded-xl border border-slate-300/80 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+}
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; } .scroll-thin::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300; }
+.mesh { background: var(--color-canvas); }
+.shimmer { background: linear-gradient(90deg, #eef2f6 25%, #e1e8ef 37%, #eef2f6 63%); background-size: 400% 100%; animation: sh 1.4s ease infinite; }
+@keyframes sh { 0% { background-position: 100% 50% } 100% { background-position: 0 50% } }
+/* Accessibility: visible keyboard focus everywhere, reduced motion honoured */
+@utility focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+.input:focus-visible { outline: none; }
+.skip-link { position: absolute; left: 0.75rem; top: -3rem; z-index: 70; @apply rounded-lg bg-ink px-3 py-2 text-sm text-white transition-[top]; }
+.skip-link:focus { top: 0.75rem; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .shimmer { animation: none; background: #e2e8f0; }
+}
+/* Chips: one style for suggestion / sample / quick-action pills */
+.chip { @apply focus-ring rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-slate-600 transition hover:bg-brand-50 hover:text-brand-700 disabled:opacity-50; }
+.chip-on { @apply bg-navy-800 text-white hover:bg-navy-900 hover:text-white; }
+/* Floating AI assistant: bottom-right, above the safe area; never covers alerts or modals */
+.ai-fab-wrap { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .ai-fab-wrap { right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); } .ai-panel { bottom: calc(6.25rem + env(safe-area-inset-bottom)); } }
+.ai-fab { background: radial-gradient(circle at 30% 25%, #5fe0cc 0, #0e9f8e 38%, #12305a 82%, #0b1f3a 100%); }
+.ai-fab::before { content: ""; position: absolute; inset: -5px; border-radius: 9999px; background: conic-gradient(from 0deg, #0e9f8e, #38bdf8, #12305a, #0e9f8e); filter: blur(10px); opacity: .5; z-index: -1; animation: ai-glow 3.2s ease-in-out infinite; }
+@keyframes ai-glow { 0%, 100% { opacity: .35; transform: scale(.94) } 50% { opacity: .7; transform: scale(1.06) } }
+body.modal-open .ai-fab-wrap, body.modal-open .ai-panel { display: none; }
+/* Toasts sit above the FAB; when the panel is open they move left (desktop) or to the top (mobile) */
+.toaster { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { body.ai-open .toaster { right: calc(1.25rem + 400px + 1rem); } }
+@media (max-width: 639px) { body.ai-open .toaster { top: 0.75rem; bottom: auto; } }
+@media (prefers-reduced-motion: reduce) { .ai-fab::before { animation: none; } .typing-dot { transform: none !important; } }
+
+/* ---------------- Dark mode: navy surfaces, teal primary. Light stays the default. ---------------- */
+html.dark {
+  color-scheme: dark;
+  --color-canvas: #0b1424; --color-ink: #e8eef7; --color-mint: #0f2f33;
+  /* slate is the neutral ramp: inverted so text/borders/surfaces keep their meaning */
+  --color-slate-50: #111d33; --color-slate-100: #16233b; --color-slate-200: #1e2a44; --color-slate-300: #2a3a5a; --color-slate-400: #7488ab;
+  --color-slate-500: #9aa9c4; --color-slate-600: #b6c2d8; --color-slate-700: #cbd5e5; --color-slate-800: #dde5f0; --color-slate-900: #eef2f8;
+  --color-brand-50: #0f2f33; --color-brand-100: #134046;
+  --color-navy-50: #16233b;
+  /* status tints: dark tinted backgrounds, light foregrounds */
+  --color-emerald-50: #0e2e28; --color-emerald-200: #1f5e4e; --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0;
+  --color-rose-50: #35161f; --color-rose-100: #4a1d29; --color-rose-200: #6b2737; --color-rose-700: #fda4af; --color-rose-800: #fecdd3; --color-rose-900: #ffe4e6;
+  --color-amber-50: #33240c; --color-amber-200: #6b4c12; --color-amber-700: #fcd34d; --color-amber-800: #fde68a; --color-amber-900: #fef3c7;
+  --color-sky-50: #0c2a3d; --color-sky-700: #7dd3fc; --color-violet-50: #241a3f; --color-violet-700: #c4b5fd;
+}
+.dark .bg-white, .dark .card, .dark .input { background-color: #111d33; }
+.dark .card { border-color: #1e2a44; box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5); }
+.dark .text-brand-600, .dark .text-brand-700, .dark .text-brand-800 { color: var(--color-brand-300); }
+.dark .text-navy-700, .dark .text-navy-800 { color: #c7d4ea; }
+.dark .ring-navy-100, .dark .ring-navy-200, .dark .ring-brand-100, .dark .ring-brand-200 { --tw-ring-color: #1e2a44; }
+.dark .text-rose-600 { color: #fb7185; } .dark .text-emerald-600 { color: #34d399; } .dark .text-amber-600 { color: #fbbf24; }
+.dark .shimmer { background: linear-gradient(90deg, #16233b 25%, #1e2a44 37%, #16233b 63%); background-size: 400% 100%; }
+.dark .chip-on { @apply bg-brand-600; }
+.dark aside { box-shadow: inset -1px 0 0 #1e2a44; }
+/* charts (recharts uses inline colours) */
+.dark .recharts-cartesian-grid line { stroke: #1e2a44; }
+.dark .recharts-text { fill: #9aa9c4; }
+.dark .recharts-default-tooltip { background-color: #111d33 !important; border-color: #1e2a44 !important; color: #e8eef7; }
+.dark .recharts-tooltip-cursor { fill: #16233b; }
+/* smooth switch, only while toggling and never under reduced motion */
+html.theme-anim, html.theme-anim * { transition: background-color .25s ease, border-color .25s ease, color .25s ease, fill .25s ease !important; }

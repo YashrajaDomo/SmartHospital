@@ -1,0 +1,96 @@
+{
+  "base": "sh-gateway.icywater-2df02d32.eastus2.azurecontainerapps.io",
+  "run_at": "2026-12-17T14:07:22Z",
+  "results": [
+    {
+      "test": "SEC 401 without token",
+      "result": "PASS",
+      "seconds": 0.9,
+      "detail": "no token -> 401 AUTH_INVALID"
+    },
+    {
+      "test": "SEC 403 wrong role",
+      "result": "PASS",
+      "seconds": 1.4,
+      "detail": "patient calling pharmacy stock -> 403"
+    },
+    {
+      "test": "T2 patient scope",
+      "result": "PASS",
+      "seconds": 0.5,
+      "detail": "patient1 reading P-1002 -> 403 (audited access.denied)"
+    },
+    {
+      "test": "SEC forged token",
+      "result": "PASS",
+      "seconds": 0.3,
+      "detail": "tampered signature -> 401"
+    },
+    {
+      "test": "S1 booking + confirmation",
+      "result": "PASS",
+      "seconds": 2.1,
+      "detail": "booked A-CDC74F 2026-12-18T11:00; confirmation notification sent"
+    },
+    {
+      "test": "T1 concurrency 20 parallel",
+      "result": "PASS",
+      "seconds": 5.6,
+      "detail": "20 parallel bookings of S-D-105-202612191530: 1 x 201, 19 x 409"
+    },
+    {
+      "test": "APP-2 reschedule/cancel",
+      "result": "PASS",
+      "seconds": 2.0,
+      "detail": "A-185033 rescheduled then cancelled; slot released"
+    },
+    {
+      "test": "S2 walk-in consultation flow",
+      "result": "PASS",
+      "seconds": 11.5,
+      "detail": "patient P-1049 -> encounter E-D02CB8 -> lab LO-237141 (WBC/CRP high) -> RX-55DA47 dispensed -> INV-FE61A8 INR 1330.5"
+    },
+    {
+      "test": "T6 allergy warning",
+      "result": "PASS",
+      "seconds": 5.5,
+      "detail": "1 warning(s): allergy:KB-DRUG-004"
+    },
+    {
+      "test": "S3/T4 critical value",
+      "result": "PASS",
+      "seconds": 5.0,
+      "detail": "K=6.9 -> CriticalLabValueDetected -> alert sent in 0.9s -> acknowledged"
+    },
+    {
+      "test": "S4/T7 admission-discharge-claim",
+      "result": "PASS",
+      "seconds": 12.4,
+      "detail": "ADM-79B28F bed W-GEN-A-08 (occupancy 0.133) -> double-admit 409 -> discharged -> INV-958A4D -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']"
+    },
+    {
+      "test": "T3 notification sent once",
+      "result": "PASS",
+      "seconds": 0.4,
+      "detail": "exactly one confirmation for the booking (idempotent consumer + unique notification key)"
+    },
+    {
+      "test": "AG-1 concierge books after confirmation",
+      "result": "PASS",
+      "seconds": 6.6,
+      "detail": "agent proposed 2 slots; booked A-6E64F2 after confirmation"
+    },
+    {
+      "test": "AG-2 red flag escalation",
+      "result": "PASS",
+      "seconds": 0.6,
+      "detail": "red flags ['chest_pain'] -> escalated to nurse"
+    },
+    {
+      "test": "AG-3 discharge summary approval",
+      "result": "PASS",
+      "seconds": 6.0,
+      "detail": "discharge chain: draft AP-FBDCE8 paused for approval -> approved -> {'status': 'done', 'kind': 'summary', 'summary': 'approved', 'billing': 'no invoice yet - billing officer will generate it from accumulated charges', 'notification': 'scheduled'}"
+    }
+  ]
+}

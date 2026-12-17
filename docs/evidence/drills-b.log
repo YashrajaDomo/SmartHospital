@@ -1,0 +1,25 @@
+[D1 pharmacy service outage] inject: deactivate revision sh-pharmacy--0000001 of sh-pharmacy
+[D3 model endpoint failure (concierge)] inject: concierge AOAI_ENDPOINT pointed at an invalid host
+[D5 notification provider failure] inject: SMS/email provider failing 100% (MOCK_FAILURE_RATE=1.0)
+[D1 pharmacy service outage] impact: /stock -> {404: 40}; unrelated /appointments -> {200: 10} (blast radius contained)
+[D3 model endpoint failure (concierge)] impact: chat replies ['fallback', 'fallback', 'fallback', 'fallback', 'fallback', 'fallback', 'fallback', 'fallback'] (rule-based fallback keeps scheduling working)
+[D3 model endpoint failure (concierge)] detected: alert Smart Hospital - llm-errors
+[D3 model endpoint failure (concierge)] recovered: endpoint restored; chat -> 200
+[D1 pharmacy service outage] detected: alert None
+[D5 notification provider failure] detected: alert None (5 attempts with exponential backoff exhausted)
+[D1 pharmacy service outage] recovered: activate revision; /stock -> {200: 5}
+[D5 notification provider failure] recovered: provider restored; 0 failed notification(s) redriven; drill message status=None
+{
+ "D1 pharmacy service outage": {
+  "passed": false,
+  "ttd_min": null
+ },
+ "D3 model endpoint failure (concierge)": {
+  "passed": true,
+  "ttd_min": 5.2
+ },
+ "D5 notification provider failure": {
+  "passed": false,
+  "ttd_min": null
+ }
+}

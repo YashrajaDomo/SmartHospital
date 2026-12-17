@@ -1,0 +1,5 @@
+// Replica restarts / container lifecycle events from Container Apps system logs
+ContainerAppSystemLogs_CL
+| where Reason_s in ("ContainerTerminated", "BackOff", "ContainerCrashing", "ProbeFailed", "ReplicaUnhealthy") or Log_s has "restart"
+| summarize events = count() by ContainerAppName_s, Reason_s
+| order by events desc

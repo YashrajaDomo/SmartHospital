@@ -1,0 +1,4 @@
+AppTraces
+| where isnotempty(Properties.error_code)
+| summarize errors = count() by error_code = tostring(Properties.error_code), AppRoleName
+| order by errors desc

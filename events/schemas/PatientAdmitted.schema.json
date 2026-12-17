@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smarthospital.example/events/PatientAdmitted.schema.json",
+  "title": "PatientAdmitted",
+  "description": "A patient was admitted to a bed (saga start). Topic: bed-events. Producer: bed-ward-service. Subscriptions: billing, emr, notification, operations. Synthetic case study.",
+  "type": "object",
+  "x-topic": "bed-events",
+  "x-producer": "bed-ward-service",
+  "x-subscriptions": [
+    "billing",
+    "emr",
+    "notification",
+    "operations"
+  ],
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "traceparent",
+    "patient_ref",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "description": "uuid4 hex; idempotency key for consumers"
+    },
+    "event_type": {
+      "const": "PatientAdmitted"
+    },
+    "event_version": {
+      "const": 1,
+      "description": "Major version; additive changes keep it"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the change was committed"
+    },
+    "producer": {
+      "const": "bed-ward-service"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "x-correlation-id of the originating request (c-<12 hex>)"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^$|^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$",
+      "description": "W3C trace context of the producing span, or empty"
+    },
+    "patient_ref": {
+      "type": "string",
+      "pattern": "^$|^p_[0-9a-f]{10}$",
+      "description": "HMAC-SHA256 pseudonym of the patient id for telemetry; empty when not patient-related"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "admission_id",
+        "patient_id",
+        "bed_id",
+        "ward_id",
+        "department_id",
+        "daily_rate"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "admission_id": {
+          "type": "string",
+          "description": "Admission id",
+          "pattern": "^ADM-[0-9A-F]{6}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "description": "Patient identifier (P-NNNN). Identifier only - never a name.",
+          "pattern": "^P-[0-9]+$"
+        },
+        "bed_id": {
+          "type": "string",
+          "description": "Bed id, e.g. W-GEN-A-03"
+        },
+        "ward_id": {
+          "type": "string",
+          "description": "Ward id"
+        },
+        "department_id": {
+          "type": "string",
+          "description": "Department code, e.g. DEP-DERM",
+          "pattern": "^DEP-[A-Z]+$"
+        },
+        "daily_rate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Ward daily rate, INR"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+// Dashboard 4 - publish vs consume rate per event type
+AppMetrics
+| where Name in ("sh.events.published", "sh.events.consumed")
+| summarize events = sum(Sum) by bin(TimeGenerated, 15m), Name, event_type = tostring(Properties.event_type)
+| order by TimeGenerated asc

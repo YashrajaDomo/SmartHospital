@@ -1,0 +1,34 @@
+== 2026-12-17T12:11:30Z security
+.............................................                            [100%]
+45 passed in 11.25s
+== 2026-12-17T12:11:58Z ui
+PASS  mobile: sre-observability no horizontal page overflow  (overflow=0px)
+PASS  mobile: sre1 no page errors
+
+107 passed, 0 failed, 0 skipped -> C:\Users\Administrator\Desktop\SmartHospital\docs\evidence\ui/ui-test-results.json
+== 2026-12-17T12:14:29Z load 50 users 120s
+C:\Program Files\Python314\python.exe: No module named locust
+GET      GET /beds                                                                              62    110    160    190    270    470    820    827    827    827    827     62
+GET      GET /departments                                                                       77    130    170    190    340    500    870   1100   1600   1600   1600    702
+GET      GET /encounters                                                                        93    160    200    210    540    600    680    810    810    810    810     67
+GET      GET /occupancy                                                                         89    160    180    190    280    420    470    730    730    730    730     51
+GET      GET /patients (search)                                                                100    130    170    220    400    520    530    809    809    809    809     54
+GET      GET /patients/{id}                                                                     85    110    160    190    270    420    520    530    540    540    540    136
+GET      GET /slots (search)                                                                    92    160    210    250    410    600    910   1300   1579   1579   1579    893
+POST     POST /appointments (book)                                                             160    250    310    390    530    660    780    990   1200   1200   1200    169
+POST     POST /appointments/{id}/cancel                                                         93    150    200    240    330    700    920   1100   1100   1100   1100    165
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             89    140    190    220    370    530    800    970   1600   1600   1600   2851
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+19                 GET GET /slots (search): HTTPError('429 Client Error: Too Many Requests for url: GET /slots (search)')
+8                  GET GET /departments: HTTPError('429 Client Error: Too Many Requests for url: GET /departments')    
+4                  GET GET /appointments: HTTPError('429 Client Error: Too Many Requests for url: GET /appointments')  
+1                  GET GET /slots (search): RemoteDisconnected('Remote end closed connection without response')        
+5                  POST POST /appointments/{id}/cancel: HTTPError('429 Client Error: Too Many Requests for url: POST /appointments/{id}/cancel')
+4                  POST POST /appointments (book): booking -> 429                                                      
+2                  GET GET /patients/{id}: HTTPError('429 Client Error: Too Many Requests for url: GET /patients/{id}')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

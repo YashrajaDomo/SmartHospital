@@ -1,0 +1,4 @@
+AppMetrics
+| where Name == "sh.events.latency_ms"
+| summarize avg_latency_ms = round(sum(Sum) / sum(ItemCount), 0), max_latency_ms = max(Max), events = sum(ItemCount) by event_type = tostring(Properties.event_type)
+| order by avg_latency_ms desc

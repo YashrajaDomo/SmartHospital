@@ -1,0 +1,4 @@
+AppDependencies
+| summarize calls = count(), failed = countif(Success == false), p95_ms = percentile(DurationMs, 95) by AppRoleName, Type, Target
+| order by failed desc, p95_ms desc
+| take 25

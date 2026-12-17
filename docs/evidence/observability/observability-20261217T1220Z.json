@@ -1,0 +1,2521 @@
+{
+ "collected_at": "2026-12-17T12:18:50+00:00",
+ "workspace": "22ac8195-6558-4678-800b-16d89df350f1",
+ "window_hours": 24,
+ "privacy_scan": [],
+ "privacy_scan_note": "Searches all telemetry for synthetic names/phones/emails used by the tests. Empty = no PII leaked.",
+ "trace_operation_id": "d111e55bf5e191ee576f4c5dd85c83a5",
+ "trace_flow": [
+  {
+   "TimeGenerated": "2026-12-17T10:49:48.769359Z",
+   "service": "smarthospital.api-gateway",
+   "span": "POST /api/{path}",
+   "table": "AppRequests",
+   "DurationMs": 44,
+   "Success": true,
+   "ParentId": "d111e55bf5e191ee576f4c5dd85c83a5",
+   "Id": "c03a96465fd6a513"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:48.769515Z",
+   "service": "smarthospital.api-gateway",
+   "span": "fastapi.dependencies",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "c03a96465fd6a513",
+   "Id": "9571ab8643091956"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:48.769862Z",
+   "service": "smarthospital.api-gateway",
+   "span": "fastapi.endpoint",
+   "table": "AppDependencies",
+   "DurationMs": 43,
+   "Success": true,
+   "ParentId": "c03a96465fd6a513",
+   "Id": "bc5a565cb8911f36"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:48.769945Z",
+   "service": "smarthospital.api-gateway",
+   "span": "gateway.request",
+   "table": "AppRequests",
+   "DurationMs": 43,
+   "Success": true,
+   "ParentId": "bc5a565cb8911f36",
+   "Id": "f79fc7ef0ac8d805"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:48.770833Z",
+   "service": "smarthospital.api-gateway",
+   "span": "POST /v1/lab/orders/LO-7262C2/results",
+   "table": "AppDependencies",
+   "DurationMs": 41,
+   "Success": true,
+   "ParentId": "f79fc7ef0ac8d805",
+   "Id": "8905072fc59e4b56"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.694237Z",
+   "service": "smarthospital.lab-service",
+   "span": "event.publish",
+   "table": "AppDependencies",
+   "DurationMs": 108,
+   "Success": true,
+   "ParentId": "29de55ad7dd37fc3",
+   "Id": "dd9d8ebba9027c01"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.694714Z",
+   "service": "smarthospital.lab-service",
+   "span": "EventGridPublisherClientOperationsMixin.send",
+   "table": "AppDependencies",
+   "DurationMs": 108,
+   "Success": true,
+   "ParentId": "dd9d8ebba9027c01",
+   "Id": "e68d494c313058f8"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.695605Z",
+   "service": "smarthospital.lab-service",
+   "span": "POST /topics/lab-events:publish",
+   "table": "AppDependencies",
+   "DurationMs": 107,
+   "Success": true,
+   "ParentId": "e68d494c313058f8",
+   "Id": "9577dafcad31a992"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.81426Z",
+   "service": "smarthospital.emr-service",
+   "span": "event.consume",
+   "table": "AppRequests",
+   "DurationMs": 35,
+   "Success": true,
+   "ParentId": "29de55ad7dd37fc3",
+   "Id": "cb095a68e4328afd"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.814735Z",
+   "service": "smarthospital.emr-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "27b9b7c9d39e9a99"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.816658Z",
+   "service": "smarthospital.emr-service",
+   "span": "SELECT emr",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "5b43690d6ee8d6e2"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.816699Z",
+   "service": "smarthospital.billing-service",
+   "span": "event.consume",
+   "table": "AppRequests",
+   "DurationMs": 48,
+   "Success": true,
+   "ParentId": "29de55ad7dd37fc3",
+   "Id": "c275e2a6f7e7cba1"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.81735Z",
+   "service": "smarthospital.billing-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 5,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "f47e43ea5ca239d6"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.819919Z",
+   "service": "smarthospital.emr-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "e3b72a69d31719df"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.822249Z",
+   "service": "smarthospital.emr-service",
+   "span": "SELECT emr",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "c0b9b99cdacf8afe"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.822732Z",
+   "service": "smarthospital.billing-service",
+   "span": "SELECT billing",
+   "table": "AppDependencies",
+   "DurationMs": 3,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "8e6ad192c608aa9d"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.825557Z",
+   "service": "smarthospital.emr-service",
+   "span": "UPDATE emr",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "26a60ce096b25ef0"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.828758Z",
+   "service": "smarthospital.billing-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "23021dbea6fce43f"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.830394Z",
+   "service": "smarthospital.notification-service",
+   "span": "event.consume",
+   "table": "AppRequests",
+   "DurationMs": 36,
+   "Success": true,
+   "ParentId": "29de55ad7dd37fc3",
+   "Id": "885d499496ab5f3a"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.83093Z",
+   "service": "smarthospital.notification-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "aa42947ee31925d8"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.831518Z",
+   "service": "smarthospital.emr-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "805d4165fe87be0e"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.832338Z",
+   "service": "smarthospital.billing-service",
+   "span": "SELECT billing",
+   "table": "AppDependencies",
+   "DurationMs": 3,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "a619c1f188a67b77"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.83309Z",
+   "service": "smarthospital.notification-service",
+   "span": "SELECT notification",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "cc9b84612b44996f"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.833428Z",
+   "service": "smarthospital.emr-service",
+   "span": "SELECT emr",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "007859fb20393527"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.835644Z",
+   "service": "smarthospital.emr-service",
+   "span": "INSERT emr",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "550da1e59980a577"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.836338Z",
+   "service": "smarthospital.notification-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "eeeedf6a45dde3ec"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.836929Z",
+   "service": "smarthospital.billing-service",
+   "span": "INSERT billing",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "c83872dca14f00b2"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.838058Z",
+   "service": "smarthospital.notification-service",
+   "span": "SAVEPOINT notification",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "3d6623b7cbf798c8"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.84002Z",
+   "service": "smarthospital.notification-service",
+   "span": "INSERT notification",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "0c7ee291bd8f5571"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.840293Z",
+   "service": "smarthospital.emr-service",
+   "span": "EventGridConsumerClientOperationsMixin.acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 9,
+   "Success": true,
+   "ParentId": "cb095a68e4328afd",
+   "Id": "719d78f96998b981"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.840745Z",
+   "service": "smarthospital.emr-service",
+   "span": "POST /topics/lab-events/eventsubscriptions/emr:acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 8,
+   "Success": true,
+   "ParentId": "719d78f96998b981",
+   "Id": "95aa86a9b5eb9616"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.842505Z",
+   "service": "smarthospital.notification-service",
+   "span": "RELEASE notification",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "17b25c854d1688e0"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.844582Z",
+   "service": "smarthospital.billing-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "fe65009ce02ead24"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.844634Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "event.consume",
+   "table": "AppRequests",
+   "DurationMs": 7268,
+   "Success": true,
+   "ParentId": "29de55ad7dd37fc3",
+   "Id": "436012dcf63c7d10"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.846056Z",
+   "service": "smarthospital.billing-service",
+   "span": "SELECT billing",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "a515cf4a77ee478a"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.84664Z",
+   "service": "smarthospital.notification-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "d9d67128c8f1f297"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.847866Z",
+   "service": "smarthospital.notification-service",
+   "span": "SELECT notification",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "fa3ba07301debafe"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.84882Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 41,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "2882cb5a24e38f20"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.849312Z",
+   "service": "smarthospital.billing-service",
+   "span": "INSERT billing",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "584421d908ec49a1"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.850135Z",
+   "service": "smarthospital.notification-service",
+   "span": "INSERT notification",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "5881114996bc9401"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.854764Z",
+   "service": "smarthospital.billing-service",
+   "span": "EventGridConsumerClientOperationsMixin.acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 9,
+   "Success": true,
+   "ParentId": "c275e2a6f7e7cba1",
+   "Id": "bf45b9976c57ec5c"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.855291Z",
+   "service": "smarthospital.billing-service",
+   "span": "POST /topics/lab-events/eventsubscriptions/billing:acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 8,
+   "Success": true,
+   "ParentId": "bf45b9976c57ec5c",
+   "Id": "9cfae9644f5396d6"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.855385Z",
+   "service": "smarthospital.notification-service",
+   "span": "EventGridConsumerClientOperationsMixin.acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 11,
+   "Success": true,
+   "ParentId": "885d499496ab5f3a",
+   "Id": "326e4c0619b8cd95"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.855993Z",
+   "service": "smarthospital.notification-service",
+   "span": "POST /topics/lab-events/eventsubscriptions/notification:acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 10,
+   "Success": true,
+   "ParentId": "326e4c0619b8cd95",
+   "Id": "16b42aa52b103849"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.89425Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "SELECT agent_lab_results",
+   "table": "AppDependencies",
+   "DurationMs": 4,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "a848b69b39c0bd28"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:49.905524Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /v1/auth/login",
+   "table": "AppDependencies",
+   "DurationMs": 1081,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "a99f2014c7562532"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.089672Z",
+   "service": "smarthospital.identity-service",
+   "span": "POST /v1/auth/login",
+   "table": "AppRequests",
+   "DurationMs": 899,
+   "Success": true,
+   "ParentId": "a99f2014c7562532",
+   "Id": "a99bb0e874e6caad"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.090278Z",
+   "service": "smarthospital.identity-service",
+   "span": "fastapi.dependencies",
+   "table": "AppDependencies",
+   "DurationMs": 93,
+   "Success": true,
+   "ParentId": "a99bb0e874e6caad",
+   "Id": "5731764e592cdc81"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.18322Z",
+   "service": "smarthospital.identity-service",
+   "span": "fastapi.endpoint",
+   "table": "AppDependencies",
+   "DurationMs": 801,
+   "Success": true,
+   "ParentId": "a99bb0e874e6caad",
+   "Id": "1e0e9208abec2b40"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.183605Z",
+   "service": "smarthospital.identity-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 274,
+   "Success": true,
+   "ParentId": "1e0e9208abec2b40",
+   "Id": "951674848114c0c5"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.458003Z",
+   "service": "smarthospital.identity-service",
+   "span": "SELECT identity",
+   "table": "AppDependencies",
+   "DurationMs": 30,
+   "Success": true,
+   "ParentId": "1e0e9208abec2b40",
+   "Id": "0a51c737cf7c9cc5"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.984159Z",
+   "service": "smarthospital.identity-service",
+   "span": "fastapi.serialization",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "a99bb0e874e6caad",
+   "Id": "21f52e179d4c42e8"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:50.995569Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 24,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "345455917f84c282"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.022092Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 8,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "843777b540baa475"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.031414Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 39,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "77f5b14d9fc9c6f3"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.072849Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "tool.call",
+   "table": "AppDependencies",
+   "DurationMs": 86,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "8cefd226c7d1fc13"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.089885Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 15,
+   "Success": true,
+   "ParentId": "8cefd226c7d1fc13",
+   "Id": "0fd1e2591278d617"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.106641Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 4,
+   "Success": true,
+   "ParentId": "8cefd226c7d1fc13",
+   "Id": "6272dc78ee46db46"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.111864Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 38,
+   "Success": true,
+   "ParentId": "8cefd226c7d1fc13",
+   "Id": "b1e2bd6da97dff82"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.150598Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 7,
+   "Success": true,
+   "ParentId": "8cefd226c7d1fc13",
+   "Id": "23741bad1d87988a"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.1587Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "rag.retrieve",
+   "table": "AppDependencies",
+   "DurationMs": 3796,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "053b09730595f487"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:51.290843Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "Azure blob: openaipublic/encodings",
+   "table": "AppDependencies",
+   "DurationMs": 571,
+   "Success": true,
+   "ParentId": "053b09730595f487",
+   "Id": "8126fc5e6e331a96"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:52.367988Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "GET /msi/token",
+   "table": "AppDependencies",
+   "DurationMs": 427,
+   "Success": true,
+   "ParentId": "053b09730595f487",
+   "Id": "a5c40bb9dae0ab7b"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:52.368632Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "GET /msi/token",
+   "table": "AppDependencies",
+   "DurationMs": 426,
+   "Success": true,
+   "ParentId": "053b09730595f487",
+   "Id": "d596f5c8c54cbb06"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:52.797718Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /openai/deployments/embed/embeddings",
+   "table": "AppDependencies",
+   "DurationMs": 302,
+   "Success": true,
+   "ParentId": "053b09730595f487",
+   "Id": "a4a52c74c822f703"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:54.207298Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "_SearchClientOperationsMixin.search",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "053b09730595f487",
+   "Id": "d856a01c91da70ae"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:54.208308Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "_SearchClientOperationsMixin._search_post",
+   "table": "AppDependencies",
+   "DurationMs": 746,
+   "Success": true,
+   "ParentId": "053b09730595f487",
+   "Id": "3c079fa01250bb01"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:54.210032Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "GET /msi/token",
+   "table": "AppDependencies",
+   "DurationMs": 329,
+   "Success": true,
+   "ParentId": "3c079fa01250bb01",
+   "Id": "2d5bc065d44013d4"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:54.540138Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /indexes('kb')/docs/search.post.search",
+   "table": "AppDependencies",
+   "DurationMs": 413,
+   "Success": true,
+   "ParentId": "3c079fa01250bb01",
+   "Id": "bcb678ccf81a302d"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:54.954952Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "llm.call",
+   "table": "AppDependencies",
+   "DurationMs": 1805,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "2e361c934693e21b"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:55.092683Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "GET /msi/token",
+   "table": "AppDependencies",
+   "DurationMs": 5,
+   "Success": true,
+   "ParentId": "2e361c934693e21b",
+   "Id": "2ff351f45bfeaa8f"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:55.093259Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "GET /msi/token",
+   "table": "AppDependencies",
+   "DurationMs": 4,
+   "Success": true,
+   "ParentId": "2e361c934693e21b",
+   "Id": "38e6cb9d08a8fa0a"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:55.098538Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /openai/deployments/chat/chat/completions",
+   "table": "AppDependencies",
+   "DurationMs": 1655,
+   "Success": true,
+   "ParentId": "2e361c934693e21b",
+   "Id": "a80aa670d395c7ac"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.76004Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "guardrail.check",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "d6521d9ec5b36ca7"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.760371Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "tool.call",
+   "table": "AppDependencies",
+   "DurationMs": 94,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "d8cdab15eb8c1ffa"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.767876Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 11,
+   "Success": true,
+   "ParentId": "d8cdab15eb8c1ffa",
+   "Id": "ef05082ca8b6deaa"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.778138Z",
+   "service": "smarthospital.lab-service",
+   "span": "POST /mcp",
+   "table": "AppRequests",
+   "DurationMs": 3,
+   "Success": true,
+   "ParentId": "ef05082ca8b6deaa",
+   "Id": "bceca0be97f2a3d3"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.780719Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 5,
+   "Success": true,
+   "ParentId": "d8cdab15eb8c1ffa",
+   "Id": "2ca85d06cf8ffc0e"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.785038Z",
+   "service": "smarthospital.lab-service",
+   "span": "POST /mcp",
+   "table": "AppRequests",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "2ca85d06cf8ffc0e",
+   "Id": "1c88f56125b3818c"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.786554Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 25,
+   "Success": true,
+   "ParentId": "d8cdab15eb8c1ffa",
+   "Id": "27659f5ea6876ac4"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.795186Z",
+   "service": "smarthospital.lab-service",
+   "span": "POST /mcp",
+   "table": "AppRequests",
+   "DurationMs": 18,
+   "Success": true,
+   "ParentId": "27659f5ea6876ac4",
+   "Id": "b3d7e8097fc10e79"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.798946Z",
+   "service": "smarthospital.lab-service",
+   "span": "tool.call",
+   "table": "AppDependencies",
+   "DurationMs": 13,
+   "Success": true,
+   "ParentId": "b3d7e8097fc10e79",
+   "Id": "8db94726aff7d1e5"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.799326Z",
+   "service": "smarthospital.lab-service",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "8db94726aff7d1e5",
+   "Id": "daf6bca480753711"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.801175Z",
+   "service": "smarthospital.lab-service",
+   "span": "SELECT lab",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "8db94726aff7d1e5",
+   "Id": "f6cbe240147697a7"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.803557Z",
+   "service": "smarthospital.lab-service",
+   "span": "SELECT lab",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "8db94726aff7d1e5",
+   "Id": "939c05f707af417c"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.80598Z",
+   "service": "smarthospital.lab-service",
+   "span": "INSERT lab",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "8db94726aff7d1e5",
+   "Id": "5f3e97b455df796a"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.807673Z",
+   "service": "smarthospital.lab-service",
+   "span": "INSERT lab",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "8db94726aff7d1e5",
+   "Id": "690f0f9904ac68c1"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.812402Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /mcp",
+   "table": "AppDependencies",
+   "DurationMs": 5,
+   "Success": true,
+   "ParentId": "d8cdab15eb8c1ffa",
+   "Id": "509a3821961a74b5"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.816583Z",
+   "service": "smarthospital.lab-service",
+   "span": "POST /mcp",
+   "table": "AppRequests",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "509a3821961a74b5",
+   "Id": "f35052b6af2efec0"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.855827Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /v1/approvals",
+   "table": "AppDependencies",
+   "DurationMs": 225,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "25b0aacc4de5e8ce"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.884957Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "POST /v1/approvals",
+   "table": "AppRequests",
+   "DurationMs": 208,
+   "Success": true,
+   "ParentId": "25b0aacc4de5e8ce",
+   "Id": "3d752ecd6fa3fb9b"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.890576Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "fastapi.dependencies",
+   "table": "AppDependencies",
+   "DurationMs": 123,
+   "Success": true,
+   "ParentId": "3d752ecd6fa3fb9b",
+   "Id": "d484b7c1fb1abd0d"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.897378Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "GET /.well-known/jwks.json",
+   "table": "AppDependencies",
+   "DurationMs": 114,
+   "Success": true,
+   "ParentId": "d484b7c1fb1abd0d",
+   "Id": "799d3ad898a24cf1"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.898084Z",
+   "service": "smarthospital.identity-service",
+   "span": "GET /.well-known/jwks.json",
+   "table": "AppRequests",
+   "DurationMs": 100,
+   "Success": true,
+   "ParentId": "799d3ad898a24cf1",
+   "Id": "789be995a1237b9a"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.898468Z",
+   "service": "smarthospital.identity-service",
+   "span": "fastapi.dependencies",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "789be995a1237b9a",
+   "Id": "03eeecfeca5b94bd"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.898926Z",
+   "service": "smarthospital.identity-service",
+   "span": "fastapi.endpoint",
+   "table": "AppDependencies",
+   "DurationMs": 98,
+   "Success": true,
+   "ParentId": "789be995a1237b9a",
+   "Id": "c22ee24cd293db26"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:56.997605Z",
+   "service": "smarthospital.identity-service",
+   "span": "fastapi.serialization",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "789be995a1237b9a",
+   "Id": "8d7b7f6b7f500fa0"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.013867Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "fastapi.endpoint",
+   "table": "AppDependencies",
+   "DurationMs": 78,
+   "Success": true,
+   "ParentId": "3d752ecd6fa3fb9b",
+   "Id": "87b5fc3369e77b64"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.030202Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "guardrail.check",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "87b5fc3369e77b64",
+   "Id": "5be67764f8c4144d"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.033576Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "87b5fc3369e77b64",
+   "Id": "5da1565bda26a114"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.037095Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "INSERT agents",
+   "table": "AppDependencies",
+   "DurationMs": 11,
+   "Success": true,
+   "ParentId": "87b5fc3369e77b64",
+   "Id": "722dcf942ea56055"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.05241Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "approval.wait",
+   "table": "AppDependencies",
+   "DurationMs": 3,
+   "Success": false,
+   "ParentId": "87b5fc3369e77b64",
+   "Id": "178434f39c988438"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.08632Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "connect",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "2bbe4224a5c06775"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.0885Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "SELECT agent_lab_results",
+   "table": "AppDependencies",
+   "DurationMs": 2,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "ad26dfb80cb2dfaa"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.09172Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "INSERT agent_lab_results",
+   "table": "AppDependencies",
+   "DurationMs": 1,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "821984fb6e9c8063"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.09209Z",
+   "service": "smarthospital.orchestrator-agent",
+   "span": "fastapi.serialization",
+   "table": "AppDependencies",
+   "DurationMs": 0,
+   "Success": true,
+   "ParentId": "3d752ecd6fa3fb9b",
+   "Id": "ed327b75193fd5fa"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.097249Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "EventGridConsumerClientOperationsMixin.acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 15,
+   "Success": true,
+   "ParentId": "436012dcf63c7d10",
+   "Id": "5fe996c2e20bac5e"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:57.097896Z",
+   "service": "smarthospital.lab-results-agent",
+   "span": "POST /topics/lab-events/eventsubscriptions/lab-results:acknowledge",
+   "table": "AppDependencies",
+   "DurationMs": 14,
+   "Success": true,
+   "ParentId": "5fe996c2e20bac5e",
+   "Id": "7d8789e85cc580b8"
+  }
+ ],
+ "trace_services_touched": [
+  "smarthospital.api-gateway",
+  "smarthospital.billing-service",
+  "smarthospital.emr-service",
+  "smarthospital.identity-service",
+  "smarthospital.lab-results-agent",
+  "smarthospital.lab-service",
+  "smarthospital.notification-service",
+  "smarthospital.orchestrator-agent"
+ ],
+ "application_map": [
+  {
+   "caller": "smarthospital.notification-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 3332,
+   "failed": 0,
+   "p95_ms": 10016
+  },
+  {
+   "caller": "smarthospital.billing-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 2692,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.emr-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 2632,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.operations-agent",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 1707,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.doctor-staff-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 579,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.lab-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 567,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.lab-results-agent",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 567,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.pharmacy-safety-agent",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 561,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-identity",
+   "calls": 463,
+   "failed": 1,
+   "p95_ms": 440
+  },
+  {
+   "caller": "smarthospital.billing-insurance-agent",
+   "target": "foundry-yashraj-codeguard.services.ai.azure.com",
+   "calls": 435,
+   "failed": 0,
+   "p95_ms": 656
+  },
+  {
+   "caller": "smarthospital.pharmacy-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 384,
+   "failed": 0,
+   "p95_ms": 10015
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-notification",
+   "calls": 235,
+   "failed": 1,
+   "p95_ms": 42
+  },
+  {
+   "caller": "smarthospital.billing-insurance-agent",
+   "target": "sh-billing",
+   "calls": 203,
+   "failed": 0,
+   "p95_ms": 48
+  },
+  {
+   "caller": "smarthospital.concierge-agent",
+   "target": "sh-appointment",
+   "calls": 167,
+   "failed": 0,
+   "p95_ms": 76
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-pharmacy",
+   "calls": 105,
+   "failed": 82,
+   "p95_ms": 61
+  },
+  {
+   "caller": "smarthospital.lab-results-agent",
+   "target": "sh-lab",
+   "calls": 96,
+   "failed": 0,
+   "p95_ms": 57
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-orchestrator",
+   "calls": 78,
+   "failed": 7,
+   "p95_ms": 32649
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-appointment",
+   "calls": 73,
+   "failed": 9,
+   "p95_ms": 1144
+  },
+  {
+   "caller": "smarthospital.pharmacy-safety-agent",
+   "target": "sh-pharmacy",
+   "calls": 64,
+   "failed": 0,
+   "p95_ms": 74
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-operations",
+   "calls": 57,
+   "failed": 0,
+   "p95_ms": 1717
+  },
+  {
+   "caller": "smarthospital.operations-agent",
+   "target": "api.loganalytics.io",
+   "calls": 54,
+   "failed": 0,
+   "p95_ms": 1735
+  },
+  {
+   "caller": "smarthospital.triage-agent",
+   "target": "sh-emr",
+   "calls": 47,
+   "failed": 0,
+   "p95_ms": 63
+  },
+  {
+   "caller": "smarthospital.pharmacy-safety-agent",
+   "target": "sh-emr",
+   "calls": 44,
+   "failed": 0,
+   "p95_ms": 69
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-lab",
+   "calls": 38,
+   "failed": 0,
+   "p95_ms": 323
+  },
+  {
+   "caller": "smarthospital.appointment-service",
+   "target": "sh-doctor-staff",
+   "calls": 38,
+   "failed": 0,
+   "p95_ms": 443
+  },
+  {
+   "caller": "smarthospital.orchestrator-agent",
+   "target": "sh-billing-insurance",
+   "calls": 36,
+   "failed": 4,
+   "p95_ms": 22124
+  },
+  {
+   "caller": "smarthospital.notification-service",
+   "target": "sh-patient",
+   "calls": 35,
+   "failed": 0,
+   "p95_ms": 244
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-billing",
+   "calls": 29,
+   "failed": 0,
+   "p95_ms": 1773
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-emr",
+   "calls": 28,
+   "failed": 0,
+   "p95_ms": 332
+  },
+  {
+   "caller": "smarthospital.concierge-agent",
+   "target": "foundry-yashraj-codeguard.openai.azure.com",
+   "calls": 28,
+   "failed": 8,
+   "p95_ms": 1774
+  },
+  {
+   "caller": "smarthospital.orchestrator-agent",
+   "target": "sh-concierge",
+   "calls": 28,
+   "failed": 0,
+   "p95_ms": 32545
+  },
+  {
+   "caller": "smarthospital.billing-insurance-agent",
+   "target": "localhost",
+   "calls": 25,
+   "failed": 0,
+   "p95_ms": 3226
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-bed-ward",
+   "calls": 24,
+   "failed": 2,
+   "p95_ms": 288
+  },
+  {
+   "caller": "smarthospital.concierge-agent",
+   "target": "invalid-endpoint.openai.azure.com",
+   "calls": 24,
+   "failed": 24,
+   "p95_ms": 86
+  },
+  {
+   "caller": "smarthospital.clinical-docs-agent",
+   "target": "sh-emr",
+   "calls": 22,
+   "failed": 0,
+   "p95_ms": 119
+  },
+  {
+   "caller": "smarthospital.concierge-agent",
+   "target": "localhost",
+   "calls": 20,
+   "failed": 0,
+   "p95_ms": 10373
+  },
+  {
+   "caller": "smarthospital.lab-results-agent",
+   "target": "foundry-yashraj-codeguard.openai.azure.com",
+   "calls": 20,
+   "failed": 5,
+   "p95_ms": 1461
+  },
+  {
+   "caller": "smarthospital.lab-results-agent",
+   "target": "localhost",
+   "calls": 17,
+   "failed": 0,
+   "p95_ms": 979
+  },
+  {
+   "caller": "smarthospital.concierge-agent",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 16,
+   "failed": 0,
+   "p95_ms": 355
+  },
+  {
+   "caller": "smarthospital.operations-agent",
+   "target": "sh-pharmacy",
+   "calls": 14,
+   "failed": 0,
+   "p95_ms": 353
+  },
+  {
+   "caller": "smarthospital.clinical-docs-agent",
+   "target": "sh-lab",
+   "calls": 14,
+   "failed": 0,
+   "p95_ms": 248
+  },
+  {
+   "caller": "smarthospital.pharmacy-safety-agent",
+   "target": "localhost",
+   "calls": 13,
+   "failed": 0,
+   "p95_ms": 925
+  },
+  {
+   "caller": "smarthospital.notification-service",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 12,
+   "failed": 0,
+   "p95_ms": 324
+  },
+  {
+   "caller": "smarthospital.notification-service",
+   "target": "localhost",
+   "calls": 12,
+   "failed": 0,
+   "p95_ms": 1075
+  },
+  {
+   "caller": "smarthospital.triage-agent",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 12,
+   "failed": 0,
+   "p95_ms": 358
+  },
+  {
+   "caller": "smarthospital.appointment-service",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 10,
+   "failed": 0,
+   "p95_ms": 353
+  },
+  {
+   "caller": "smarthospital.notification-service",
+   "target": "sh-identity",
+   "calls": 10,
+   "failed": 0,
+   "p95_ms": 518
+  },
+  {
+   "caller": "smarthospital.billing-insurance-agent",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 10,
+   "failed": 0,
+   "p95_ms": 319
+  },
+  {
+   "caller": "smarthospital.triage-agent",
+   "target": "localhost",
+   "calls": 10,
+   "failed": 0,
+   "p95_ms": 3406
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "sh-patient",
+   "calls": 9,
+   "failed": 2,
+   "p95_ms": 250
+  },
+  {
+   "caller": "smarthospital.orchestrator-agent",
+   "target": "sh-triage",
+   "calls": 9,
+   "failed": 2,
+   "p95_ms": 33987
+  },
+  {
+   "caller": "smarthospital.api-gateway",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 8,
+   "failed": 0,
+   "p95_ms": 352
+  },
+  {
+   "caller": "smarthospital.billing-service",
+   "target": "localhost",
+   "calls": 8,
+   "failed": 0,
+   "p95_ms": 1016
+  },
+  {
+   "caller": "smarthospital.appointment-service",
+   "target": "egns-smarthosp-eurwmj.eastus2-1.eventgrid.azure.net",
+   "calls": 8,
+   "failed": 0,
+   "p95_ms": 139
+  },
+  {
+   "caller": "smarthospital.lab-results-agent",
+   "target": "srch-smarthosp-eurwmj.search.windows.net",
+   "calls": 8,
+   "failed": 0,
+   "p95_ms": 413
+  },
+  {
+   "caller": "smarthospital.clinical-docs-agent",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 8,
+   "failed": 0,
+   "p95_ms": 361
+  },
+  {
+   "caller": "smarthospital.lab-service",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 7,
+   "failed": 0,
+   "p95_ms": 291
+  },
+  {
+   "caller": "smarthospital.concierge-agent",
+   "target": "sh-identity",
+   "calls": 7,
+   "failed": 0,
+   "p95_ms": 170
+  },
+  {
+   "caller": "smarthospital.identity-service",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 7,
+   "failed": 0,
+   "p95_ms": 983
+  },
+  {
+   "caller": "smarthospital.doctor-staff-service",
+   "target": "settings.sdk.monitor.azure.com",
+   "calls": 7,
+   "failed": 0,
+   "p95_ms": 123
+  }
+ ],
+ "w3c_traces_spanning_services": [
+  {
+   "traces": 100454,
+   "multi_service": 1074,
+   "max_services": 8
+  }
+ ],
+ "saga_progress": [
+  {
+   "event_type": "PatientDischarged",
+   "service": "emr-service",
+   "consumed": 2
+  },
+  {
+   "event_type": "PatientAdmitted",
+   "service": "emr-service",
+   "consumed": 5
+  },
+  {
+   "event_type": "EncounterClosed",
+   "service": "billing-service",
+   "consumed": 4
+  },
+  {
+   "event_type": "PatientAdmitted",
+   "service": "billing-service",
+   "consumed": 5
+  },
+  {
+   "event_type": "PatientDischarged",
+   "service": "billing-service",
+   "consumed": 2
+  },
+  {
+   "event_type": "PatientAdmitted",
+   "service": "notification-service",
+   "consumed": 5
+  },
+  {
+   "event_type": "PatientDischarged",
+   "service": "notification-service",
+   "consumed": 2
+  },
+  {
+   "event_type": "InvoiceGenerated",
+   "service": "notification-service",
+   "consumed": 4
+  },
+  {
+   "event_type": "PatientAdmitted",
+   "service": "operations-agent",
+   "consumed": 5
+  },
+  {
+   "event_type": "PatientDischarged",
+   "service": "operations-agent",
+   "consumed": 2
+  }
+ ],
+ "slo": [
+  {
+   "requests": 2248,
+   "server_errors": 48,
+   "p95_ms": 1558,
+   "availability": 0.97865
+  }
+ ],
+ "health_probes": [
+  {
+   "Location": "East US",
+   "runs": 18,
+   "ok": 18
+  },
+  {
+   "Location": "South Central US",
+   "runs": 18,
+   "ok": 18
+  },
+  {
+   "Location": "Southeast Asia",
+   "runs": 18,
+   "ok": 18
+  }
+ ],
+ "exceptions_by_service": [
+  {
+   "AppRoleName": "smarthospital.concierge-agent",
+   "ProblemId": "httpx2.ConnectError",
+   "n": 24
+  },
+  {
+   "AppRoleName": "smarthospital.orchestrator-agent",
+   "ProblemId": "httpx.ReadTimeout",
+   "n": 20
+  },
+  {
+   "AppRoleName": "smarthospital.orchestrator-agent",
+   "ProblemId": "langgraph.errors.GraphInterrupt",
+   "n": 15
+  },
+  {
+   "AppRoleName": "smarthospital.appointment-service",
+   "ProblemId": "shcommon.errors.Conflict",
+   "n": 12
+  },
+  {
+   "AppRoleName": "smarthospital.concierge-agent",
+   "ProblemId": "agentkit.llm.LLMError",
+   "n": 9
+  },
+  {
+   "AppRoleName": "smarthospital.concierge-agent",
+   "ProblemId": "langchain_openai.chat_models.base.OpenAIConnectionError",
+   "n": 8
+  },
+  {
+   "AppRoleName": "smarthospital.orchestrator-agent",
+   "ProblemId": "httpx.HTTPStatusError",
+   "n": 8
+  },
+  {
+   "AppRoleName": "smarthospital.billing-service",
+   "ProblemId": "KeyError",
+   "n": 5
+  },
+  {
+   "AppRoleName": "smarthospital.lab-results-agent",
+   "ProblemId": "RuntimeError",
+   "n": 4
+  },
+  {
+   "AppRoleName": "smarthospital.appointment-service",
+   "ProblemId": "sqlalchemy.exc.OperationalError",
+   "n": 3
+  },
+  {
+   "AppRoleName": "smarthospital.operations-agent",
+   "ProblemId": "sqlalchemy.exc.OperationalError",
+   "n": 3
+  },
+  {
+   "AppRoleName": "smarthospital.patient-service",
+   "ProblemId": "sqlalchemy.exc.OperationalError",
+   "n": 2
+  },
+  {
+   "AppRoleName": "smarthospital.pharmacy-service",
+   "ProblemId": "shcommon.errors.Forbidden",
+   "n": 2
+  },
+  {
+   "AppRoleName": "smarthospital.patient-service",
+   "ProblemId": "shcommon.errors.Forbidden",
+   "n": 2
+  },
+  {
+   "AppRoleName": "smarthospital.orchestrator-agent",
+   "ProblemId": "sqlalchemy.exc.OperationalError",
+   "n": 2
+  }
+ ],
+ "custom_metrics": [
+  {
+   "Name": "sh.agent.approval_wait_ms",
+   "series": 1
+  },
+  {
+   "Name": "sh.agent.approvals",
+   "series": 1
+  },
+  {
+   "Name": "sh.agent.duration_ms",
+   "series": 30
+  },
+  {
+   "Name": "sh.agent.escalations",
+   "series": 1
+  },
+  {
+   "Name": "sh.agent.guardrail_blocks",
+   "series": 8
+  },
+  {
+   "Name": "sh.agent.runs",
+   "series": 30
+  },
+  {
+   "Name": "sh.appointments.booked",
+   "series": 13
+  },
+  {
+   "Name": "sh.appointments.conflicts",
+   "series": 2
+  },
+  {
+   "Name": "sh.auth.failures",
+   "series": 8
+  },
+  {
+   "Name": "sh.beds.occupancy_ratio",
+   "series": 372
+  },
+  {
+   "Name": "sh.booking.duration_ms",
+   "series": 6
+  },
+  {
+   "Name": "sh.events.consumed",
+   "series": 106
+  },
+  {
+   "Name": "sh.events.dead_lettered",
+   "series": 1
+  },
+  {
+   "Name": "sh.events.latency_ms",
+   "series": 109
+  },
+  {
+   "Name": "sh.events.published",
+   "series": 41
+  },
+  {
+   "Name": "sh.foundry.duration_ms",
+   "series": 7
+  },
+  {
+   "Name": "sh.gateway.upstream_missing",
+   "series": 2
+  },
+  {
+   "Name": "sh.invoices.generated",
+   "series": 4
+  },
+  {
+   "Name": "sh.lab.critical_ack_ms",
+   "series": 3
+  },
+  {
+   "Name": "sh.lab.critical_alerts",
+   "series": 7
+  },
+  {
+   "Name": "sh.lab.critical_delivery_ms",
+   "series": 3
+  },
+  {
+   "Name": "sh.lab.turnaround_ms",
+   "series": 7
+  },
+  {
+   "Name": "sh.llm.errors",
+   "series": 4
+  },
+  {
+   "Name": "sh.llm.latency_ms",
+   "series": 24
+  },
+  {
+   "Name": "sh.llm.tokens",
+   "series": 62
+  },
+  {
+   "Name": "sh.notifications.retried",
+   "series": 5
+  },
+  {
+   "Name": "sh.notifications.sent",
+   "series": 34
+  },
+  {
+   "Name": "sh.opd.wait_ms",
+   "series": 2
+  },
+  {
+   "Name": "sh.pharmacy.dispensed",
+   "series": 2
+  },
+  {
+   "Name": "sh.pharmacy.low_stock_items",
+   "series": 66
+  },
+  {
+   "Name": "sh.pharmacy.verifications",
+   "series": 2
+  },
+  {
+   "Name": "sh.prescriptions.issued",
+   "series": 2
+  },
+  {
+   "Name": "sh.rag.latency_ms",
+   "series": 11
+  },
+  {
+   "Name": "sh.tool.calls",
+   "series": 65
+  },
+  {
+   "Name": "sh.tool.duration_ms",
+   "series": 58
+  }
+ ],
+ "structured_log_sample": [
+  {
+   "TimeGenerated": "2026-12-17T10:49:31.429896Z",
+   "Message": "http.request",
+   "correlation_id": "",
+   "operation": "GET /v1/appointments/slots",
+   "status": "200",
+   "duration_ms": "1042.2"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:31.760674Z",
+   "Message": "http.request",
+   "correlation_id": "",
+   "operation": "POST /v1/appointments",
+   "status": "201",
+   "duration_ms": "44.5"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:38.004257Z",
+   "Message": "http.request",
+   "correlation_id": "",
+   "operation": "GET /v1/appointments/slots",
+   "status": "200",
+   "duration_ms": "36.3"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:38.346663Z",
+   "Message": "http.request",
+   "correlation_id": "",
+   "operation": "POST /v1/appointments",
+   "status": "201",
+   "duration_ms": "36.6"
+  },
+  {
+   "TimeGenerated": "2026-12-17T10:49:39.636029Z",
+   "Message": "http.request",
+   "correlation_id": "",
+   "operation": "POST /v1/appointments",
+   "status": "409",
+   "duration_ms": "771.0"
+  }
+ ],
+ "dashboard_queries": {
+  "d1_availability": {
+   "rows": 3,
+   "sample": [
+    {
+     "Name": "Gateway health",
+     "Location": "East US",
+     "runs": 18,
+     "success": 18,
+     "availability": 1
+    },
+    {
+     "Name": "Gateway health",
+     "Location": "South Central US",
+     "runs": 18,
+     "success": 18,
+     "availability": 1
+    },
+    {
+     "Name": "Gateway health",
+     "Location": "Southeast Asia",
+     "runs": 18,
+     "success": 18,
+     "availability": 1
+    }
+   ]
+  },
+  "d1_container_restarts": {
+   "rows": 48,
+   "sample": [
+    {
+     "ContainerAppName_s": "sh-billing-insurance",
+     "Reason_s": "ProbeFailed",
+     "events": 37
+    },
+    {
+     "ContainerAppName_s": "sh-concierge",
+     "Reason_s": "ProbeFailed",
+     "events": 14
+    },
+    {
+     "ContainerAppName_s": "sh-appointment",
+     "Reason_s": "ProbeFailed",
+     "events": 10
+    }
+   ]
+  },
+  "d1_failures": {
+   "rows": 16,
+   "sample": [
+    {
+     "AppRoleName": "smarthospital.api-gateway",
+     "ResultCode": "404",
+     "Name": "GET /api/{path}",
+     "failures": 40
+    },
+    {
+     "AppRoleName": "smarthospital.api-gateway",
+     "ResultCode": "503",
+     "Name": "GET /api/{path}",
+     "failures": 40
+    },
+    {
+     "AppRoleName": "smarthospital.appointment-service",
+     "ResultCode": "409",
+     "Name": "POST /v1/appointments",
+     "failures": 12
+    }
+   ]
+  },
+  "d1_latency_p95": {
+   "rows": 19,
+   "sample": [
+    {
+     "AppRoleName": "smarthospital.billing-insurance-agent",
+     "p50_ms": 2,
+     "p95_ms": 12037,
+     "calls": 201
+    },
+    {
+     "AppRoleName": "smarthospital.orchestrator-agent",
+     "p50_ms": 7,
+     "p95_ms": 10032,
+     "calls": 658
+    },
+    {
+     "AppRoleName": "smarthospital.api-gateway",
+     "p50_ms": 22,
+     "p95_ms": 1542.5555555555557,
+     "calls": 2274
+    }
+   ]
+  },
+  "d1_requests_by_service": {
+   "rows": 125,
+   "sample": [
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "AppRoleName": "smarthospital.triage-agent",
+     "requests": 68,
+     "failures": 0,
+     "failure_rate": 0
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "AppRoleName": "smarthospital.clinical-docs-agent",
+     "requests": 70,
+     "failures": 0,
+     "failure_rate": 0
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "AppRoleName": "smarthospital.pharmacy-service",
+     "requests": 102,
+     "failures": 1,
+     "failure_rate": 0.0098
+    }
+   ]
+  },
+  "d2_db_duration": {
+   "rows": 14,
+   "sample": [
+    {
+     "AppRoleName": "smarthospital.doctor-staff-service",
+     "p95_ms": 4.5,
+     "query_count": 1126
+    },
+    {
+     "AppRoleName": "smarthospital.operations-agent",
+     "p95_ms": 4.5,
+     "query_count": 877
+    },
+    {
+     "AppRoleName": "smarthospital.identity-service",
+     "p95_ms": 4,
+     "query_count": 1026
+    }
+   ]
+  },
+  "d2_dependency_failures": {
+   "rows": 25,
+   "sample": [
+    {
+     "AppRoleName": "smarthospital.api-gateway",
+     "Type": "AppDependencies",
+     "Target": "sh-pharmacy",
+     "calls": 105,
+     "failed": 82,
+     "p95_ms": 61
+    },
+    {
+     "AppRoleName": "smarthospital.concierge-agent",
+     "Type": "AppDependencies",
+     "Target": "invalid-endpoint.openai.azure.com",
+     "calls": 24,
+     "failed": 24,
+     "p95_ms": 86
+    },
+    {
+     "AppRoleName": "smarthospital.appointment-service",
+     "Type": "AppDependencies",
+     "Target": "pg-smarthosp-eurwmj.postgres.database.azure.com|appointment",
+     "calls": 12204,
+     "failed": 15,
+     "p95_ms": 4
+    }
+   ]
+  },
+  "d2_errors_by_code": {
+   "rows": 10,
+   "sample": [
+    {
+     "error_code": "DEP_UNAVAILABLE",
+     "AppRoleName": "smarthospital.api-gateway",
+     "errors": 40
+    },
+    {
+     "error_code": "LLM_ERROR",
+     "AppRoleName": "smarthospital.concierge-agent",
+     "errors": 8
+    },
+    {
+     "error_code": "INTERNAL_ERROR",
+     "AppRoleName": "smarthospital.orchestrator-agent",
+     "errors": 7
+    }
+   ]
+  },
+  "d2_slow_operations": {
+   "rows": 15,
+   "sample": [
+    {
+     "AppRoleName": "smarthospital.orchestrator-agent",
+     "Name": "POST /v1/chat",
+     "p95_ms": 32621,
+     "calls": 26
+    },
+    {
+     "AppRoleName": "smarthospital.orchestrator-agent",
+     "Name": "POST /v1/agents/{agent}/invoke",
+     "p95_ms": 28143,
+     "calls": 59
+    },
+    {
+     "AppRoleName": "smarthospital.billing-insurance-agent",
+     "Name": "POST /a2a",
+     "p95_ms": 16537,
+     "calls": 44
+    }
+   ]
+  },
+  "d3_bed_occupancy": {
+   "rows": 28,
+   "sample": [
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "ward": "W-PAED",
+     "occupancy": 0
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "ward": "W-GEN-A",
+     "occupancy": 0.023
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "ward": "W-GEN-B",
+     "occupancy": 0
+    }
+   ]
+  },
+  "d3_bookings_by_channel": {
+   "rows": 5,
+   "sample": [
+    {
+     "channel": "agent",
+     "department": "DEP-DERM",
+     "booked": 5
+    },
+    {
+     "channel": "portal",
+     "department": "DEP-DERM",
+     "booked": 2
+    },
+    {
+     "channel": "reception",
+     "department": "DEP-CARD",
+     "booked": 2
+    }
+   ]
+  },
+  "d3_critical_alerts": {
+   "rows": 5,
+   "sample": [
+    {
+     "Name": "sh.lab.critical_alerts",
+     "status": "late",
+     "total": 1,
+     "count_": 1,
+     "avg_ms": null
+    },
+    {
+     "Name": "sh.lab.critical_alerts",
+     "status": "acknowledged",
+     "total": 3,
+     "count_": 3,
+     "avg_ms": null
+    },
+    {
+     "Name": "sh.lab.critical_ack_ms",
+     "status": "",
+     "total": 655190.0509999999,
+     "count_": 3,
+     "avg_ms": 218397
+    }
+   ]
+  },
+  "d3_lab_turnaround": {
+   "rows": 3,
+   "sample": [
+    {
+     "test_group": "immunology",
+     "avg_turnaround_min": 0.02,
+     "results": 2
+    },
+    {
+     "test_group": "haematology",
+     "avg_turnaround_min": 0.02,
+     "results": 2
+    },
+    {
+     "test_group": "biochemistry",
+     "avg_turnaround_min": 0.05,
+     "results": 3
+    }
+   ]
+  },
+  "d3_opd_wait": {
+   "rows": 1,
+   "sample": [
+    {
+     "department": "DEP-GM",
+     "avg_wait_min": 0,
+     "visits": 2
+    }
+   ]
+  },
+  "d3_stock_alerts": {
+   "rows": 3,
+   "sample": [
+    {
+     "Name": "sh.invoices.generated",
+     "value": 4
+    },
+    {
+     "Name": "sh.prescriptions.issued",
+     "value": 4
+    },
+    {
+     "Name": "sh.pharmacy.dispensed",
+     "value": 2
+    }
+   ]
+  },
+  "d4_consumer_retries": {
+   "rows": 3,
+   "sample": [
+    {
+     "Message": "event.retry",
+     "event_type": "CriticalLabValueDetected",
+     "AppRoleName": "smarthospital.lab-results-agent",
+     "count_": 2
+    },
+    {
+     "Message": "event.retry",
+     "event_type": "EncounterClosed",
+     "AppRoleName": "smarthospital.billing-service",
+     "count_": 4
+    },
+    {
+     "Message": "event.dead_lettered",
+     "event_type": "EncounterClosed",
+     "AppRoleName": "smarthospital.billing-service",
+     "count_": 1
+    }
+   ]
+  },
+  "d4_dead_lettered": {
+   "rows": 1,
+   "sample": [
+    {
+     "event_type": "EncounterClosed",
+     "service": "billing-service",
+     "dead_lettered": 1
+    }
+   ]
+  },
+  "d4_event_latency": {
+   "rows": 14,
+   "sample": [
+    {
+     "event_type": "EncounterClosed",
+     "avg_latency_ms": 17935,
+     "max_latency_ms": 91925.592,
+     "events": 9
+    },
+    {
+     "event_type": "CriticalLabValueDetected",
+     "avg_latency_ms": 3879,
+     "max_latency_ms": 13226.039,
+     "events": 8
+    },
+    {
+     "event_type": "PatientAdmitted",
+     "avg_latency_ms": 3681,
+     "max_latency_ms": 4438.716,
+     "events": 20
+    }
+   ]
+  },
+  "d4_events_published_consumed": {
+   "rows": 79,
+   "sample": [
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "Name": "sh.events.published",
+     "event_type": "InvoiceGenerated",
+     "events": 2
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "Name": "sh.events.published",
+     "event_type": "PatientCheckedIn",
+     "events": 1
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "Name": "sh.events.published",
+     "event_type": "LabOrdered",
+     "events": 2
+    }
+   ]
+  },
+  "d5_agent_duration": {
+   "rows": 7,
+   "sample": [
+    {
+     "agent": "orchestrator",
+     "p50_ms": 4723,
+     "p95_ms": 32447,
+     "runs": 87
+    },
+    {
+     "agent": "concierge",
+     "p50_ms": 1626,
+     "p95_ms": 12827,
+     "runs": 25
+    },
+    {
+     "agent": "triage",
+     "p50_ms": 354,
+     "p95_ms": 8467,
+     "runs": 5
+    }
+   ]
+  },
+  "d5_agent_runs": {
+   "rows": 7,
+   "sample": [
+    {
+     "agent": "concierge",
+     "status": "ok",
+     "runs": 25
+    },
+    {
+     "agent": "triage",
+     "status": "ok",
+     "runs": 5
+    },
+    {
+     "agent": "operations",
+     "status": "ok",
+     "runs": 2
+    }
+   ]
+  },
+  "d5_approvals": {
+   "rows": 2,
+   "sample": [
+    {
+     "Name": "sh.agent.approval_wait_ms",
+     "agent": "clinical-docs",
+     "outcome": "",
+     "value": 318.351,
+     "n": 1,
+     "avg_wait_s": 0.3
+    },
+    {
+     "Name": "sh.agent.approvals",
+     "agent": "clinical-docs",
+     "outcome": "approved",
+     "value": 1,
+     "n": 1,
+     "avg_wait_s": null
+    }
+   ]
+  },
+  "d5_guardrail_blocks": {
+   "rows": 2,
+   "sample": [
+    {
+     "agent": "orchestrator",
+     "rule": "red_flag_escalation",
+     "blocks": 5
+    },
+    {
+     "agent": "triage",
+     "rule": "red_flag_escalation",
+     "blocks": 3
+    }
+   ]
+  },
+  "d5_llm_errors": {
+   "rows": 3,
+   "sample": [
+    {
+     "Name": "sh.llm.latency_ms",
+     "code": "",
+     "value": 120003.2424409996,
+     "n": 34,
+     "avg_latency_ms": 3530
+    },
+    {
+     "Name": "sh.llm.errors",
+     "code": "error",
+     "value": 8,
+     "n": 2,
+     "avg_latency_ms": null
+    },
+    {
+     "Name": "sh.llm.errors",
+     "code": "429",
+     "value": 2,
+     "n": 2,
+     "avg_latency_ms": null
+    }
+   ]
+  },
+  "d5_rag": {
+   "rows": 5,
+   "sample": [
+    {
+     "Name": "sh.rag.latency_ms",
+     "agent": "triage",
+     "value": 9423.64549100003,
+     "n": 2,
+     "avg_latency_ms": 4712
+    },
+    {
+     "Name": "sh.rag.latency_ms",
+     "agent": "concierge",
+     "value": 5747.78525300001,
+     "n": 2,
+     "avg_latency_ms": 2874
+    },
+    {
+     "Name": "sh.rag.latency_ms",
+     "agent": "pharmacy-safety",
+     "value": 8380.64840499993,
+     "n": 4,
+     "avg_latency_ms": 2095
+    }
+   ]
+  },
+  "d5_tokens_cost": {
+   "rows": 14,
+   "sample": [
+    {
+     "agent": "concierge",
+     "token_kind": "completion",
+     "on_day": "2026-12-17T00:00:00Z",
+     "tokens": 872,
+     "est_cost_usd": 0.00035
+    },
+    {
+     "agent": "concierge",
+     "token_kind": "prompt",
+     "on_day": "2026-12-17T00:00:00Z",
+     "tokens": 5785,
+     "est_cost_usd": 0.00029
+    },
+    {
+     "agent": "triage",
+     "token_kind": "prompt",
+     "on_day": "2026-12-17T00:00:00Z",
+     "tokens": 1082,
+     "est_cost_usd": 5e-05
+    }
+   ]
+  },
+  "d6_after_hours": {
+   "rows": 0,
+   "sample": []
+  },
+  "d6_audit_volume": {
+   "rows": 62,
+   "sample": [
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "AppRoleName": "smarthospital.api-gateway",
+     "audit_events": 2
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "AppRoleName": "smarthospital.bed-ward-service",
+     "audit_events": 5
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "AppRoleName": "smarthospital.billing-insurance-agent",
+     "audit_events": 1
+    }
+   ]
+  },
+  "d6_auth_failures": {
+   "rows": 8,
+   "sample": [
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "reason": "role_not_allowed",
+     "service": "pharmacy-service",
+     "failures": 1
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "reason": "patient_scope",
+     "service": "patient-service",
+     "failures": 1
+    },
+    {
+     "TimeGenerated": "2026-12-17T10:45:00Z",
+     "reason": "gateway_invalid_token",
+     "service": "api-gateway",
+     "failures": 2
+    }
+   ]
+  },
+  "d6_forbidden_by_role": {
+   "rows": 6,
+   "sample": [
+    {
+     "role": "anonymous",
+     "AppRoleName": "smarthospital.api-gateway",
+     "reason": "invalid_token",
+     "attempts": 4
+    },
+    {
+     "role": "patient",
+     "AppRoleName": "smarthospital.billing-insurance-agent",
+     "reason": "agent_role",
+     "attempts": 3
+    },
+    {
+     "role": "patient",
+     "AppRoleName": "smarthospital.patient-service",
+     "reason": "patient_scope",
+     "attempts": 2
+    }
+   ]
+  },
+  "d6_restricted_access_by_role": {
+   "rows": 50,
+   "sample": [
+    {
+     "role": "service",
+     "resource": "patient_contact",
+     "action": "read",
+     "accesses": 58
+    },
+    {
+     "role": "billing_officer",
+     "resource": "invoice",
+     "action": "read",
+     "accesses": 24
+    },
+    {
+     "role": "service",
+     "resource": "clinical_record",
+     "action": "read",
+     "accesses": 17
+    }
+   ]
+  }
+ }
+}

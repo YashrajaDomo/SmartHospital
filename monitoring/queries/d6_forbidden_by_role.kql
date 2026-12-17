@@ -1,0 +1,4 @@
+AppTraces
+| where Message == "access.denied"
+| summarize attempts = count() by role = tostring(Properties.user_role), AppRoleName, reason = tostring(Properties.reason)
+| order by attempts desc

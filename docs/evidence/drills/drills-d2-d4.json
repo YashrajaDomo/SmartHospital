@@ -1,0 +1,46 @@
+{
+  "D2 poison event -> dead letter": {
+    "timeline": [
+      {
+        "t": "2026-12-17T11:08:48+00:00",
+        "event": "inject: published malformed EncounterClosed 88e56f64278941a68761be4f5882ade4 (missing patient_id) -> HTTP 200"
+      },
+      {
+        "t": "2026-12-17T11:12:19+00:00",
+        "event": "detected: alert Smart Hospital - events-dead-lettered (consumers retried with backoff, then dead-lettered to blob)"
+      },
+      {
+        "t": "2026-12-17T11:12:19+00:00",
+        "event": "mitigated: event inspected in dead-letter container; not redriven (invalid data) - documented in post-incident review"
+      }
+    ],
+    "injected_at": "2026-12-17T11:08:47.547090+00:00",
+    "event_id": "88e56f64278941a68761be4f5882ade4",
+    "detected_at": "2026-12-17T11:12:06.6070032Z",
+    "recovered_at": "2026-12-17T11:12:19+00:00",
+    "passed": true,
+    "time_to_detect_min": 3.3
+  },
+  "D4 critical lab value not acknowledged": {
+    "timeline": [
+      {
+        "t": "2026-12-17T11:08:56+00:00",
+        "event": "inject: critical potassium 7.1 on LO-2C236D; doctor does not acknowledge"
+      },
+      {
+        "t": "2026-12-17T11:19:44+00:00",
+        "event": "detected: alert Smart Hospital - critical-lab-ack-late (5-min acknowledgement SLO breached)"
+      },
+      {
+        "t": "2026-12-17T11:19:45+00:00",
+        "event": "mitigated: on-call phoned doctor; alert acknowledged"
+      }
+    ],
+    "injected_at": "2026-12-17T11:08:49.999587+00:00",
+    "order": "LO-2C236D",
+    "detected_at": "2026-12-17T11:19:29.070924Z",
+    "recovered_at": "2026-12-17T11:19:45+00:00",
+    "passed": true,
+    "time_to_detect_min": 10.7
+  }
+}

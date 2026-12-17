@@ -1,0 +1,3 @@
+AppMetrics
+| where Name == "sh.lab.turnaround_ms"
+| summarize avg_turnaround_min = round(sum(Sum) / sum(ItemCount) / 60000, 2), results = sum(ItemCount) by test_group = tostring(Properties.test_group)

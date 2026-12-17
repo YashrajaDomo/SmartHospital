@@ -1,0 +1,81 @@
+== 2026-12-17T12:03:21Z build+push notification v4
+ Image smarthospital-notification Built 
+acrsmarthospeurwmj.azurecr.io/notification:v4
+ Container smarthospital-notification-1 Started 
+== 2026-12-17T12:03:46Z deploy-apps v4
+
+https://sh-gateway.icywater-2df02d32.eastus2.azurecontainerapps.io
+deploy seconds: 84
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+      8 agents:v4
+      1 appointment:v4
+      1 bed-ward:v4
+      1 billing:v4
+      1 doctor-staff:v4
+      1 emr:v4
+      1 gateway:v4
+      1 identity:v4
+      1 lab:v4
+      1 notification:v4
+      1 patient:v4
+      1 pharmacy:v4
+== 2026-12-17T12:05:44Z rollback drill
+ERROR: (Forbidden) Caller is not authorized to perform action on resource.
+If role assignments, deny assignments or role definitions were changed recently, please observe propagation time.
+Caller: appid=04b07795-8ddb-461a-bbee-02f9e1bf7b46;oid=bdd05867-4535-44a0-90c2-85cb9df64381;iss=https://sts.windows.net/90880054-c639-42b9-975c-c9fb83d07828/
+Action: 'Microsoft.KeyVault/vaults/secrets/getSecret/action'
+Resource: '/subscriptions/01ebc39d-a18d-4030-a585-9257e2b2d7e8/resourcegroups/sample/providers/microsoft.keyvault/vaults/kv-smarthosp-9c089/secrets/demo-user-password'
+Assignment: (not found)
+DenyAssignmentId: null
+DecisionReason: null 
+Vault: kv-smarthosp-9c089;location=eastus
+
+Code: Forbidden
+Message: Caller is not authorized to perform action on resource.
+If role assignments, deny assignments or role definitions were changed recently, please observe propagation time.
+Caller: appid=04b07795-8ddb-461a-bbee-02f9e1bf7b46;oid=bdd05867-4535-44a0-90c2-85cb9df64381;iss=https://sts.windows.net/90880054-c639-42b9-975c-c9fb83d07828/
+Action: 'Microsoft.KeyVault/vaults/secrets/getSecret/action'
+Resource: '/subscriptions/01ebc39d-a18d-4030-a585-9257e2b2d7e8/resourcegroups/sample/providers/microsoft.keyvault/vaults/kv-smarthosp-9c089/secrets/demo-user-password'
+Assignment: (not found)
+DenyAssignmentId: null
+DecisionReason: null 
+Vault: kv-smarthosp-9c089;location=eastus
+
+Inner error: {
+    "code": "ForbiddenByRbac"
+}
+== 2026-12-17T12:06:04Z azure e2e
+    PW = os.environ["DEMO_USER_PASSWORD"]
+         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 709, in __getitem__
+KeyError: 'DEMO_USER_PASSWORD'
+== 2026-12-17T12:11:19Z rollback drill (retry, own resources)
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+/ Running ..| Running ..\ Running ..- Running ../ Running ..[KWARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+/ Running ..| Running ..\ Running ..- Running ..[KWARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+WARNING: The behavior of this command has been altered by the following extension: containerapp
+{"app":"sh-appointment","drill":"rollback v4 -> v2 then roll forward","steps":[{"to":"v2","image":"acrsmarthospeurwmj.azurecr.io/appointment:v2","seconds":86,"api_status":200,"at":"2026-12-17T12:12:57Z"},{"to":"v4","image":"acrsmarthospeurwmj.azurecr.io/appointment:v4","seconds":75,"api_status":200,"at":"2026-12-17T12:14:12Z"}]}
+== 2026-12-17T12:14:13Z azure e2e --agents
+PASS  SEC 401 without token  no token -> 401 AUTH_INVALID
+PASS  SEC 403 wrong role  patient calling pharmacy stock -> 403
+PASS  T2 patient scope  patient1 reading P-1002 -> 403 (audited access.denied)
+PASS  SEC forged token  tampered signature -> 401
+PASS  S1 booking + confirmation  booked A-66F5D8 2026-12-18T10:00; confirmation notification sent
+PASS  T1 concurrency 20 parallel  20 parallel bookings of S-D-105-202612191600: 1 x 201, 19 x 409
+PASS  APP-2 reschedule/cancel  A-D8DCFF rescheduled then cancelled; slot released
+PASS  S2 walk-in consultation flow  patient P-1043 -> encounter E-01E851 -> lab LO-0CD8DD (WBC/CRP high) -> RX-8AF4A4 dispensed -> INV-511283 INR 1330.5
+PASS  T6 allergy warning  1 warning(s): allergy:KB-DRUG-004
+PASS  S3/T4 critical value  K=6.9 -> CriticalLabValueDetected -> alert sent in 3.3s -> acknowledged
+PASS  S4/T7 admission-discharge-claim  ADM-3C2A4E bed W-GEN-A-05 (occupancy 0.133) -> double-admit 409 -> discharged -> INV-D129E9 -> precheck findings ['MISSING_DIAGNOSIS_CODE', 'MISSING_DISCHARGE_SUMMARY']
+PASS  T3 notification sent once  exactly one confirmation for the booking (idempotent consumer + unique notification key)
+PASS  AG-1 concierge books after confirmation  agent proposed 2 slots; booked A-F7A874 after confirmation
+FAIL  AG-2 red flag escalation  POST /agents/triage/invoke -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-68cf845ccff7"}}
+FAIL  AG-3 discharge summary approval  POST /flows/discharge -> 500 {"error":{"code":"INTERNAL_ERROR","message":"Unexpected error","correlation_id":"c-f1ab185a8aa5"}}
+
+13/15 passed
