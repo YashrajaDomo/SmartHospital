@@ -15,16 +15,23 @@ def setup_telemetry(service_name: str) -> None:
     os.environ.setdefault("OTEL_SERVICE_NAME", service_name)  # becomes cloud_RoleName
     os.environ.setdefault("OTEL_RESOURCE_ATTRIBUTES", f"service.name={service_name},service.namespace=smarthospital")
     cs = os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING", "")
+    azure_ok = False
     if cs:
-        from azure.monitor.opentelemetry import configure_azure_monitor
+        try:
+            from azure.monitor.opentelemetry import configure_azure_monitor
 
-        configure_azure_monitor(
-            connection_string=cs,
-            logger_name="sh",  # only our structured logger goes to AppTraces (no 3rd-party noise)
-            enable_live_metrics=True,
-            instrumentation_options={"azure_sdk": {"enabled": True}, "django": {"enabled": False},
-                                     "flask": {"enabled": False}},
-        )
+            configure_azure_monitor(
+                connection_string=cs,
+                logger_name="sh",  # only our structured logger goes to AppTraces (no 3rd-party noise)
+                enable_live_metrics=True,
+                instrumentation_options={"azure_sdk": {"enabled": True}, "django": {"enabled": False},
+                                         "flask": {"enabled": False}},
+            )
+            azure_ok = True
+        except Exception as exc:  # bad connection string / Azure Monitor unavailable: keep the service running
+            logging.getLogger(__name__).warning("Azure Monitor unavailable (%s); using local telemetry", type(exc).__name__)
+    if not azure_ok:
+        _setup_local()
     try:
         from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 
@@ -32,6 +39,31 @@ def setup_telemetry(service_name: str) -> None:
     except Exception:  # pragma: no cover
         logging.getLogger(__name__).warning("httpx instrumentation unavailable")
     _configured["done"] = True
+
+
+def _setup_local() -> None:
+    """Local backup for App Insights: export traces and metrics over OTLP to the compose otel-collector
+    (OTEL_EXPORTER_OTLP_ENDPOINT). Logs always go to stdout as JSON (docker compose logs)."""
+    ep = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "")
+    if not ep:
+        return
+    try:
+        from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
+        from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+        from opentelemetry.sdk.metrics import MeterProvider
+        from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
+        from opentelemetry.sdk.resources import Resource
+        from opentelemetry.sdk.trace import TracerProvider
+        from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+        res = Resource.create()
+        tp = TracerProvider(resource=res)
+        tp.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=ep, insecure=True)))
+        trace.set_tracer_provider(tp)
+        metrics.set_meter_provider(MeterProvider(resource=res, metric_readers=[
+            PeriodicExportingMetricReader(OTLPMetricExporter(endpoint=ep, insecure=True), 30000)]))
+    except Exception as exc:  # exporter not installed or collector down: telemetry stays in-process, app keeps working
+        logging.getLogger(__name__).warning("local OTLP telemetry unavailable (%s)", type(exc).__name__)
 
 
 tracer = trace.get_tracer("smarthospital")

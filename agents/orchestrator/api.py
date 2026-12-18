@@ -184,7 +184,7 @@ async def ai_status(probe: bool = False, caller: Caller = Depends(require_role("
     from agentkit import llm
     from agentkit import rag
     out = await asyncio.to_thread(llm.probe) if probe else llm.status()
-    out["retrieval"] = {"primary": "azure-ai-search" if rag.ENDPOINT else None,
-                        "fallback": "local-kb" if rag.KB_LOCAL.exists() else None}
+    out["retrieval"] = rag.status()
+    out["embeddings"] = llm.status_embeddings()
     out["fallback_policy"] = "If no provider answers, agents use deterministic rules and mark replies fallback=true."
     return out

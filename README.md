@@ -122,6 +122,23 @@ Everything in `docs/evidence/` was produced on the live Azure deployment (platfo
 
 To redeploy, follow [docs/deployment-guide.md](docs/deployment-guide.md) (about 25 min, all scripted) and recreate the AI layer from `agents/config/ai-backup.json`. Until then the platform runs fully locally. AI features use the provider chain and the local knowledge base; set `OPENAI_BASE_URL` to any OpenAI-compatible model to restore generative answers.
 
+**Local backup for every Azure part.** Each one fails over on its own, so the app keeps working if any Azure service stops:
+
+| Azure part | Local backup | How it switches |
+|---|---|---|
+| Foundry / Azure OpenAI chat | `openai` provider (e.g. `docker compose --profile local-ai up -d ollama`), then deterministic rules (`fallback: true`) | provider chain + circuit breaker (`LLM_PROVIDER_COOLDOWN`) |
+| Foundry Agent Service (billing) | self-hosted LangChain, then template | per request |
+| Embeddings | keyword-only retrieval | circuit breaker |
+| AI Search | BM25 over `data/kb/knowledge_base.json`, still cited | circuit breaker (`RAG_COOLDOWN`) |
+| Event Grid | PostgreSQL bus (`pgbus`); consumers read both | automatic when `BUS_DATABASE_URL` is set (`BUS_FAILOVER_COOLDOWN`) |
+| App Insights | OTLP to the compose `otel-collector`, JSON logs on stdout | when the connection string is empty or fails |
+| Log Analytics (ops brief, SRE console) | live `/ready` probes for service/agent health | when the workspace is unset or fails |
+| Blob storage (invoice PDFs) | PDF kept in the billing database | per upload |
+| Key Vault | `.env` (`scripts/local-env.sh`) | compose |
+| PostgreSQL Flexible backups | `scripts/backup-local.sh` (pg_dumpall to `backups/`, 14 kept) | run manually or from a scheduler |
+
+AI and retrieval health: `GET /api/v1/agents/ai-status` (orchestrator, `?probe=true` for a live check).
+
 ## Security notes
 - No secrets in the repo: `.env` is git-ignored, `.env.example` has names only, and Azure uses Key Vault references read through user-assigned managed identities.
 - Keyless access to Azure OpenAI, Search, Event Grid, Storage and Log Analytics (Entra ID roles).

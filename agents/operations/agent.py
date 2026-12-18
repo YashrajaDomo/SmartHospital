@@ -4,6 +4,7 @@ came from. Also serves the read-only telemetry API used by the SRE / admin obser
 (aggregates only - no patient content)."""
 import asyncio
 import os
+import time
 from datetime import timedelta
 from pathlib import Path
 
@@ -37,6 +38,34 @@ def logs_client():
     return _lq
 
 
+SERVICES = ["identity", "patient", "doctor-staff", "appointment", "emr", "lab", "pharmacy", "billing", "bed-ward", "notification"]
+AGENTS = ["orchestrator", "concierge", "triage", "clinical-docs", "lab-results", "pharmacy-safety", "billing-insurance"]
+
+
+def _probe(names: list[str]) -> list[list]:
+    import httpx
+
+    rows = []
+    for n in names:
+        t0 = time.perf_counter()
+        try:
+            ok = httpx.get(f"{os.environ.get(n.upper().replace('-', '_') + '_URL', f'http://{n}:8000')}/ready", timeout=3).status_code == 200
+        except Exception:
+            ok = False
+        rows.append([n, 0.0 if ok else 1.0, round((time.perf_counter() - t0) * 1000)])
+    return rows
+
+
+def local_query(name: str) -> dict:
+    """Local backup for Log Analytics: live /ready probes for the health queries; other panels need Azure Monitor."""
+    if name in ("ops_service_health", "d1_availability", "d1_failures"):
+        return {"query": name, "columns": ["service", "failure_rate", "latency_ms"], "rows": _probe(SERVICES), "source": "local-probe"}
+    if name == "ops_agent_health":
+        return {"query": name, "columns": ["agent", "failure_rate", "latency_ms"], "rows": _probe(AGENTS), "source": "local-probe"}
+    return {"query": name, "columns": [], "rows": [], "source": "local",
+            "note": "Log Analytics unavailable; see docker compose logs / otel-collector output"}
+
+
 def kql(name: str, hours: int = 24) -> dict:
     """Run a saved query from monitoring/queries/<name>.kql against Log Analytics."""
     f = QDIR / f"{name}.kql"
@@ -44,8 +73,12 @@ def kql(name: str, hours: int = 24) -> dict:
         raise NotFound(f"Unknown query {name}")
     text = f.read_text()
     if not WORKSPACE:
-        return {"query": name, "columns": [], "rows": [], "note": "workspace not configured"}
-    res = logs_client().query_workspace(WORKSPACE, text, timespan=timedelta(hours=hours))
+        return local_query(name)
+    try:
+        res = logs_client().query_workspace(WORKSPACE, text, timespan=timedelta(hours=hours))
+    except Exception as exc:  # Log Analytics down / deleted: local backup
+        log("ops.kql_fallback", 30, error_code="DEP_UNAVAILABLE", reason=type(exc).__name__, resource=name)
+        return local_query(name)
     tables = getattr(res, "tables", None) or getattr(res, "partial_data", None) or []
     if not tables:
         return {"query": name, "columns": [], "rows": []}

@@ -83,6 +83,13 @@ def status() -> dict:
                                                     "last_error": _state.get(p, {}).get("last_error")} for p in providers()}}
 
 
+def status_embeddings() -> dict:
+    st = _state.get("embeddings", {})
+    on = bool(os.environ.get("EMBED_DEPLOYMENT") and os.environ.get("AOAI_ENDPOINT"))
+    return {"configured": on, "available": on and st.get("down_until", 0) <= time.time(), "last_error": st.get("last_error"),
+            "fallback": "keyword-only retrieval"}
+
+
 def probe() -> dict:
     """Active health check: a tiny completion against every configured provider (bypasses the circuit)."""
     res = {}
@@ -195,8 +202,9 @@ def embed(text: str) -> list[float] | None:
     """Query embedding for hybrid search (EMBED_DEPLOYMENT); None when not configured or failing."""
     global _emb
     dep = os.environ.get("EMBED_DEPLOYMENT", "")
-    if not dep:
-        return None
+    st = _state.setdefault("embeddings", {})
+    if not dep or not os.environ.get("AOAI_ENDPOINT") or st.get("down_until", 0) > time.time():
+        return None  # keyword-only search (or the local KB) is the backup
     try:
         if _emb is None:
             from langchain_openai import AzureOpenAIEmbeddings
@@ -205,4 +213,5 @@ def embed(text: str) -> list[float] | None:
         return _emb.embed_query(text[:2000])
     except Exception as exc:
         inc("sh.llm.errors", code=_classify(exc), agent="embeddings")
+        st.update(last_error=_classify(exc), down_until=time.time() + COOLDOWN)
         return None

@@ -20,6 +20,9 @@ _client = None
 # Fallback corpus: the same version-controlled passages that are indexed into AI Search (data/kb/knowledge_base.json).
 KB_LOCAL = Path(os.environ.get("KB_LOCAL_PATH", "/app/kb/knowledge_base.json"))
 _local: list[dict] | None = None
+# Circuit breaker: after a Search failure, use the local KB for RAG_COOLDOWN seconds instead of retrying every request.
+COOLDOWN = int(os.environ.get("RAG_COOLDOWN", os.environ.get("LLM_PROVIDER_COOLDOWN", "60")))
+_down_until = 0.0
 _TOK = re.compile(r"[a-z0-9]+")
 _STOP = set("a an the is are was of to in on for and or with at by from my i you your do does can what when how where".split())
 
@@ -74,13 +77,23 @@ def _search_client():
     return _client
 
 
+def status() -> dict:
+    return {"primary": "azure-ai-search" if ENDPOINT else None, "primary_available": bool(ENDPOINT) and _down_until <= time.time(),
+            "fallback": "local-kb" if KB_LOCAL.exists() else None}
+
+
 def retrieve(query: str, category: str | None = None, k: int = 4, agent: str = "") -> list[dict]:
+    global _down_until
     with tracer.start_as_current_span("rag.retrieve") as span:
         span.set_attribute("index", INDEX)
         span.set_attribute("k", k)
         t0 = time.perf_counter()
         hits = []
         try:
+            if not ENDPOINT:
+                raise RuntimeError("SEARCH_ENDPOINT not configured")
+            if _down_until > time.time():
+                raise RuntimeError("search circuit open")
             kw = {"top": k, "select": ["id", "source_id", "title", "category", "content"]}
             if category:
                 kw["filter"] = f"category eq '{category}'"
@@ -99,7 +112,9 @@ def retrieve(query: str, category: str | None = None, k: int = 4, agent: str = "
                 res = _search_client().search(query, **kw)
                 hits = [dict(r) for r in res]
         except Exception as exc:
-            log("rag.error", 40, error_code="DEP_UNAVAILABLE", agent=agent, reason=type(exc).__name__)
+            if ENDPOINT and _down_until <= time.time():  # a real failure (not "not configured" / already open): open the circuit
+                _down_until = time.time() + COOLDOWN
+                log("rag.error", 40, error_code="DEP_UNAVAILABLE", agent=agent, reason=type(exc).__name__)
             hits = local_retrieve(query, category, k)  # same passages, keyword-ranked, still cited
             span.set_attribute("mode", "local-fallback")
             inc("sh.rag.fallback", agent=agent or "unknown")

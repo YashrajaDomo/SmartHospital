@@ -5,6 +5,7 @@ Backends:
   eventgrid - Azure Event Grid namespace topics, queue (pull) delivery, max delivery count 5,
               dead-letter to blob storage. Used in Azure.
   pgbus     - a small PostgreSQL-backed broker with the same semantics, used by docker compose.
+With BUS_BACKEND=eventgrid and BUS_DATABASE_URL both set, pgbus is the automatic backup (_Failover).
 """
 import json
 import logging
@@ -160,15 +161,89 @@ class _PgBus:
             c.execute(self.text("update bus_messages set status='deadletter' where id=:i"), {"i": token})
 
 
+class _Failover:
+    """Event Grid first, the local PostgreSQL bus as backup (BUS_DATABASE_URL set alongside BUS_BACKEND=eventgrid).
+    A publish that fails on Event Grid goes to the local bus and Event Grid is skipped for BUS_FAILOVER_COOLDOWN
+    seconds (circuit breaker); consumers read both, so no event is lost while Azure is down. Lock tokens are
+    tagged with the backend that delivered them, so ack/release/dead-letter go back to the right one."""
+
+    def __init__(self, primary_factory, secondary):
+        self._factory, self._primary = primary_factory, None
+        self.secondary = secondary
+        self.cooldown = int(os.environ.get("BUS_FAILOVER_COOLDOWN", "60"))
+        self.down_until = 0.0
+
+    def _up(self):
+        if self.down_until > time.time():
+            return None
+        try:
+            if self._primary is None:
+                self._primary = self._factory()
+            return self._primary
+        except Exception as exc:
+            self._trip("init", exc)
+            return None
+
+    def _trip(self, op, exc):
+        self.down_until = time.time() + self.cooldown
+        inc("sh.events.failover", op=op, service=settings().service_name)
+        log("bus.failover", logging.WARNING, error_code="DEP_UNAVAILABLE", reason=type(exc).__name__, resource="eventgrid",
+            status=f"local bus for {self.cooldown}s ({op})")
+
+    def publish(self, topic, env):
+        p = self._up()
+        if p is not None:
+            try:
+                return p.publish(topic, env)
+            except Exception as exc:
+                self._trip("publish", exc)
+        self.secondary.publish(topic, env)
+
+    def receive(self, topic, sub, n=10, wait=10):
+        out = []
+        p = self._up()
+        if p is not None:
+            try:
+                out = [(("eg", t), dc, raw, ty) for t, dc, raw, ty in p.receive(topic, sub, n, wait)]
+            except Exception as exc:
+                self._trip("receive", exc)
+        return out + [(("pg", t), dc, raw, ty) for t, dc, raw, ty in self.secondary.receive(topic, sub, n, 0 if out else wait)]
+
+    def _route(self, token):
+        kind, tok = token
+        return (self._primary if kind == "eg" else self.secondary), tok
+
+    def ack(self, topic, sub, token):
+        b, t = self._route(token)
+        b.ack(topic, sub, t)
+
+    def release(self, topic, sub, token, delay=10):
+        b, t = self._route(token)
+        b.release(topic, sub, t, delay)
+
+    def dead_letter(self, topic, sub, token):
+        b, t = self._route(token)
+        b.dead_letter(topic, sub, t)
+
+
 _bus = None
 _bus_lock = threading.Lock()
+
+
+def make_bus():
+    s = settings()
+    if s.bus_backend != "eventgrid":
+        return _PgBus()
+    if s.bus_database_url:  # local backup for Event Grid
+        return _Failover(_EventGrid, _PgBus())
+    return _EventGrid()
 
 
 def bus():
     global _bus
     with _bus_lock:
         if _bus is None:
-            _bus = _EventGrid() if settings().bus_backend == "eventgrid" else _PgBus()
+            _bus = make_bus()
         return _bus
 
 
